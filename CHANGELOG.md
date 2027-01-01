@@ -1,5 +1,11 @@
 # Deck Tester change log
 
+## 2.5 (Jan 1, 2027, 2:07 PM Central)
+
+- Tap any combo on the Deck page to see its cards, what to set up first, the mana and every step, without leaving the page
+- Every combo under One card away is listed on its own, with its steps and a link to Commander Spellbook
+- See all of your One card away cards, not just the first six
+
 ## 2.4 (Jan 1, 2027, 1:26 PM Central)
 
 - Replay is now a real table: your cards laid out, with tapped cards turned sideways

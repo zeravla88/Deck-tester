@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101412'/%3E%3Cg fill='%237FC79A'%3E%3Ccircle cx='9' cy='22' r='3'/%3E%3Ccircle cx='16' cy='22' r='3'/%3E%3Ccircle cx='23' cy='22' r='3'/%3E%3Ccircle cx='16' cy='15' r='3'/%3E%3Ccircle cx='23' cy='15' r='3'/%3E%3Ccircle cx='23' cy='8' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#101412;--s1:#1A201D;--s2:#242C28;--ln:#2A332E;--ln2:#3F4C45;--tx:#EDF1EC;--mu:#A3AFA7;--gr:#7FC79A;--ink:#0E1712;--good:#8DB9E2;--bad:#F0B27C;--mid:#EDE7CF;--hd:'Bricolage Grotesque',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#101412;--s1:#1A201D;--s2:#242C28;--ln:#2A332E;--ln2:#3F4C45;--tx:#EDF1EC;--mu:#A3AFA7;--gr:#7FC79A;--ink:#0E1712;--good:#8DB9E2;--bad:#F0B27C;--mid:#EDE7CF;--hd:'Bricolage Grotesque',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Figtree,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -191,7 +191,7 @@ function compile(sc, over) {
     ci: (sc.color_identity || []).reduce((a, x) => a | CI[x], 0), p: parseInt(f0.power) || 0, t: parseInt(f0.toughness) || 0,
     mana: null, tr: [], act: [], ench: [], roles: new Set(), reads: [], unread: [], skip: [], hold: 0, less: [], anth: [], ch: null, kw: {} };
   if (c.cmc == null) c.cmc = 0;
-  const nm = [f0.name || name, (f0.name || name).split(',')[0]].filter((x) => x.length > 2);
+  const nm = [f0.name || name, (f0.name || name).split(',')[0], c.leg ? (f0.name || name).split(/,| of | the /)[0] : ''].filter((x) => x.length > 2);
   let txt = (f0.oracle_text || '').replace(/\([^)]*\)/g, '').replace(/[’]/g, "'");
   for (const n of nm) txt = txt.replace(new RegExp(esc(n) + "(?![\\w])", 'g'), '~');
   txt = txt.replace(/\b[Tt]his (creature|artifact|enchantment|land|permanent|Saga|Equipment|Aura|Vehicle|planeswalker|token)\b/g, '~');

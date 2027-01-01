@@ -1,5 +1,11 @@
 # Deck Tester change log
 
+## 2.2 (Jan 1, 2027, 12:24 PM Central)
+
+- Help page with a search box, linked from every screen
+- A short guide for first-time visitors
+- Tips on where to find a deck list, right on the Add a deck screen
+
 ## 2.1.1 (Jan 1, 2027, 12:21 PM Central)
 
 - Fixed deck lists that start with a Commander heading and have no other headings, which said no cards were found

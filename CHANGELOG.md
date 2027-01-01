@@ -1,5 +1,15 @@
 # Deck Tester change log
 
+## 1.4 (Jan 1, 2027, 8:19 AM Central)
+
+- Ideas can stay within a price per card, a number of cards, a total budget or any mix of them. It tests the whole group together, and you can save it as a new version or copy a buy list
+- Bracket check on the Deck page, using Wizards' December 14, 2026 rules: which cards set your bracket, what to cut to drop one, and whether the deck plays faster than its bracket
+- Ideas can avoid cards that would push you past a bracket you choose
+- Replay shows the turn the table is defeated, with a button to skip to it
+- The Test page shows how often you win by turn 10 and the average winning turn
+- Combos section on the Deck page, with a shortcut to Commander Spellbook's finder
+- Card prices and details refresh every two weeks
+
 ## 1.3 (Jan 1, 2027, 7:44 AM Central)
 
 - Opponents now keep a typical number of blockers, so flying, menace, trample and "can't be blocked" finally matter, including cards like Herald of Hoofbeats and Wonder

@@ -1,5 +1,18 @@
 # Deck Tester change log
 
+## 2.0 (Jan 1, 2027, 11:10 AM Central)
+
+- Theme limits in Ideas, saved with each deck: pick sets (with one tap for every Middle-earth set), card types, creature type, legendary only, highest mana value, and cards to never suggest
+- See which cards in your deck aren't from your chosen sets
+- Choose 10, 12 or 15 turns per game
+- Enrage and every other "when dealt damage" ability works, along with fighting
+- Pantlaza's discover uses the Dinosaur's real toughness, once each turn
+- Creatures that become copies of others during the turn work, such as Sunfrill Imitator, Gogo and Sarkhan, Soul Aflame
+- Life you pay or lose now counts, including shock lands, fetch lands, Bolas's Citadel and Necropotence, and running out loses the game
+- Cards that count your graveyard count all of it
+- Replay shows your life total
+- All 184 precons were retested
+
 ## 1.9 (Jan 1, 2027, 10:34 AM Central)
 
 - Attack boosts for your other attackers work, such as Kangee, Firebird, Cultivator of Blades and Steel-Plume Marshal

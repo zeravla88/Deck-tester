@@ -1,5 +1,20 @@
 # Deck Tester change log
 
+## 1.5 (Jan 1, 2027, 8:52 AM Central)
+
+- Add partner button, showing only cards in your deck that can legally pair: Partner, Partner with, Character select, Friends forever, Backgrounds and Doctor's companions
+- Asks about a second commander when you import a deck that could have one, and warns if two commanders can't pair
+- Every card in Magic was run through the simulator. Cards with text it couldn't use dropped by more than a third, and by half in the precons
+- Mutagen, Food, Clue, Blood, Map, Junk, Lander, Powerstone and Treasure tokens all work, and count as tokens entering
+- "Whenever a token enters" no longer triggers on every creature, which was making cards like Leonardo, the Balance too strong
+- Extra-token effects work, such as Donatello, the Brains, Chatterfang, Divine Visitation and Academy Manufactor
+- Damage doublers, extra triggers such as Panharmonicon, clones, and copying spells work
+- Playing lands and casting spells from the top of your library works
+- Abilities in your second main phase, and when you attack, discard, sacrifice or add +1/+1 counters, now trigger
+- Color and creature type boosts only affect the right creatures
+- Replay lists your Food, Mutagen, Treasure and other tokens
+- All 184 precons were retested
+
 ## 1.4.1 (Jan 1, 2027, 8:26 AM Central)
 
 - Combo finder is on: combos in your deck, how often you find every piece, and cards that would finish one

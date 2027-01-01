@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101412">
+<title>Deck Tester</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101412'/%3E%3Cg fill='%237FC79A'%3E%3Ccircle cx='9' cy='22' r='3'/%3E%3Ccircle cx='16' cy='22' r='3'/%3E%3Ccircle cx='23' cy='22' r='3'/%3E%3Ccircle cx='16' cy='15' r='3'/%3E%3Ccircle cx='23' cy='15' r='3'/%3E%3Ccircle cx='23' cy='8' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#101412;--s1:#1A201D;--s2:#242C28;--ln:#2A332E;--ln2:#3F4C45;--tx:#EDF1EC;--mu:#A3AFA7;--gr:#7FC79A;--ink:#0E1712;--good:#8DB9E2;--bad:#F0B27C;--mid:#EDE7CF;--hd:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Figtree,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gr);outline-offset:2px}
+h1{margin:0;font:700 28px/1.2 var(--hd);text-wrap:balance}h2{margin:0;font:700 19px/1.3 var(--hd)}
+p{margin:0}.mu{color:var(--mu)}.sm{font-size:14px;line-height:1.4}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 30px}
+.st{display:flex;flex-direction:column;gap:12px}.st.l{gap:26px}.row{display:flex;gap:10px;align-items:center}.row>.g{flex:1;min-width:0}
+.b{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--ln2);background:none;font-weight:600}
+.b.p{background:var(--gr);border-color:var(--gr);color:var(--ink)}.b.o{background:var(--bad);border-color:var(--bad);color:#22180E}.b.big{min-height:56px;font-size:18px;border-radius:14px}.b:disabled{opacity:.55}
+.b.t{border:0;padding:0 8px;min-height:44px;color:var(--gr)}
+.card{background:var(--s1);border-radius:14px;padding:14px}.warn{background:#2A2118}.warn h2{color:var(--bad)}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--ln2);border-radius:12px;background:var(--s1);padding:10px 12px;font-size:16px}textarea{min-height:220px;line-height:1.4;resize:vertical}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mu)}label>*{color:var(--tx)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#141917;border-top:1px solid var(--ln);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:160px;height:64px;border:0;background:none;color:var(--mu);font-weight:600;font-size:16px}nav button[aria-current]{color:var(--gr)}
+.li{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 0;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left}.li b{font-weight:600;display:block;line-height:1.3}.li .g{flex:1;min-width:0}
+details{border-bottom:1px solid var(--ln)}summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary span{color:var(--mu);font-weight:500}
+.pip{display:inline-block;min-width:20px;height:20px;border-radius:10px;text-align:center;font:600 12px/20px Figtree,sans-serif;color:#141816;background:#B9C1BC;margin-left:3px;padding:0 3px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}.chip{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--ln2);background:none;font-weight:500;font-size:15px}.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.ch{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;align-items:end;height:190px;padding:14px 8px 10px;background:var(--s1);border-radius:14px}.ch>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;min-width:0;font-size:12px;color:var(--mu)}.ch b{font-weight:600;font-size:13px;color:var(--tx)}.ch i{display:block;width:72%;max-width:36px;min-height:2px;border-radius:4px 4px 0 0;background:var(--gr)}.dots{display:grid;grid-template-columns:repeat(3,7px);gap:2px;direction:rtl}.dots s{width:7px;height:7px;border-radius:50%;background:var(--gr)}
+.bar{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden}.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px;font-size:15px}.lg div{display:flex;align-items:center;gap:8px}.lg s{width:10px;height:10px;border-radius:3px}.lg span{flex:1}
+.gd{flex:none;width:38px;height:38px;border-radius:10px;font:700 20px/38px var(--hd);text-align:center;color:#141816}
+.tag{flex:none;padding:5px 11px;border-radius:16px;font-size:14px;font-weight:600}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.cr{min-height:112px;padding:10px;border:0;border-radius:12px;background:#8CCBA2;color:#141816;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}.cr.c{background:var(--mid)}.cr b{font-weight:600;font-size:14px;line-height:1.25}.cr em{font:700 20px/1 var(--hd);align-self:flex-end}.cr .dots{grid-template-columns:repeat(5,9px);direction:ltr}.cr .dots s{width:9px;height:9px;background:#1F5A38}
+ol.log{margin:0;padding:0;list-style:none}ol.log li{padding:9px 0;border-bottom:1px solid var(--ln)}
+dialog{width:min(560px,100%);max-height:92dvh;margin:auto auto 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border:0;border-radius:20px 20px 0 0;background:#161C19;color:var(--tx);overflow:auto}dialog::backdrop{background:#000A}
+@media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+.ci{width:min(250px,70%);aspect-ratio:5/7;border-radius:12px;background:var(--s2);align-self:center;object-fit:cover}
+progress{width:100%;height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:var(--s2)}progress::-webkit-progress-bar{background:var(--s2)}progress::-webkit-progress-value{background:var(--gr)}progress::-moz-progress-bar{background:var(--gr)}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 44px;align-items:start}.two>.w{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Main"><button data-tab="deck">Deck</button><button data-tab="test">Test</button><button data-tab="compare">Compare</button><button data-tab="replay">Replay</button></nav>
+<dialog id="dlg"></dialog>
+<script id="engine">'use strict';
+/* Commander deck simulator engine. Reads Scryfall-shaped cards, plays solo games. */
+const E = (() => {
+const CI = { W: 1, U: 2, B: 4, R: 8, G: 16 }, BASIC = { Plains: 1, Island: 2, Swamp: 4, Mountain: 8, Forest: 16 };
+const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, twenty: 20, another: 1, twice: 2 };
+const pop = (m) => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+const num = (w) => w == null ? 1 : /^\d+$/.test(w) ? +w : (NUM[w.toLowerCase()] || null);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const N = '(a|an|one|two|three|four|five|six|seven|eight|nine|ten|X|\\d+|that many|a number of)';
+const NOTTYPE = /^(Creature|Artifact|Enchantment|Land|Instant|Sorcery|Legendary|Planeswalker|Whenever|When|At|If|The|Other|Each|Until|You|Equipped|Enchanted|Commander|Target|X|Historic|Then|Creatures|Those)$/i;
+
+/* ---------- reading cards ---------- */
+function parseCost(s) {
+  const o = { g: 0, pips: [], x: 0 };
+  for (const m of (s || '').matchAll(/\{([^}]+)\}/g)) {
+    const k = m[1];
+    if (/^\d+$/.test(k)) o.g += +k;
+    else if (k === 'X') o.x++;
+    else if (CI[k]) o.pips.push(CI[k]);
+    else if (k.includes('/')) {
+      const p = k.split('/');
+      if (p.includes('P')) continue;
+      if (p.includes('2')) { o.g += 2; continue; }
+      o.pips.push(p.reduce((a, c) => a | (CI[c] || 0), 0));
+    } else if (k === 'C') o.g++;
+  }
+  return o;
+}
+function filt(s) { // "nontoken Human creature", "artifact", "creature of the chosen type"
+  const f = {}, t = s || '';
+  if (/face-down|enchanted|equipped|modified|colorless|multicolored|kicked|foretold|with(?:out)? (?!mana value)|named|power \d|historic|that's/i.test(t)) f.odd = 1;
+  if (/nontoken/i.test(t)) f.nontoken = 1;
+  if (/legendary|historic/i.test(t)) f.leg = 1;
+  if (/noncreature/i.test(t)) f.noncre = 1;
+  const k = [];
+  for (const w of ['creature', 'artifact', 'enchantment', 'land', 'instant', 'sorcery', 'planeswalker']) if (new RegExp('(^|[^a-z])' + w, 'i').test(t) && !(w === 'creature' && f.noncre)) k.push(w);
+  if (k.length) f.kinds = k;
+  const mv = t.match(/mana value (\d+) or (greater|more|less)/i); if (mv) f[mv[2] === 'less' ? 'max' : 'min'] = +mv[1];
+  if (/chosen type|shares a creature type/i.test(t)) f.chosen = 1;
+  else {
+    const subs = [...t.matchAll(/\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b/g)].map((m) => m[1]).filter((w) => !NOTTYPE.test(w)).map((w) => w === 'Elves' ? 'Elf' : w === 'Wolves' ? 'Wolf' : w === 'Dwarves' ? 'Dwarf' : w === 'Werewolves' ? 'Werewolf' : w.replace(/ies$/, w.match(/^(Zombies|Faeries|Pixies|Genies)$/) ? 'ie' : 'y').replace(/([^s])s$/, '$1'));
+    if (subs.length) f.subs = subs;
+  }
+  return f;
+}
+function count(t) { // "for each other Human you control" etc.
+  if (/cards? in (your|their) hand/i.test(t)) return { per: 'hand' };
+  if (/\+1\/\+1 counters? on/i.test(t)) return { per: 'ctr' };
+  if (/(charge|fellowship|\w+) counters? on/i.test(t)) return { per: 'chg' };
+  if (/opponent/i.test(t)) return { per: 'opp' };
+  if (/(its|~'s) toughness/i.test(t)) return { per: 'tou' };
+  if (/(its|~'s) power/i.test(t)) return { per: 'pow' };
+  if (/attacking/i.test(t)) return { per: 'atk' };
+  if (/you control/i.test(t)) return { per: 'f', f: filt(t), other: /other/i.test(t) };
+  if (/graveyard/i.test(t)) return { per: 'gy' };
+  return { per: 'two' };
+}
+const amount = (w, rest) => {
+  const fe = (rest || '').match(/for each ([^.]+)/i), wh = (rest || '').match(/(?:where X is|equal to) ([^.]+)/i);
+  const n = /^that many$/i.test(w || '') ? null : num(w);
+  if (fe) { const c = count(fe[1]); c.mul = n || 1; return c; }
+  if (wh) return count(wh[1]);
+  if (/^X$/i.test(w || '')) return { per: 'X' };
+  return n == null ? { per: 'two' } : n;
+};
+function effects(txt, self) {
+  const out = []; let t = txt, m;
+  const add = (o) => out.push(o);
+  const oppOnly = /^(each|target|that) (opponent|player)|^(its|their) controller/i;
+  for (let s of t.split(/(?<=\.)\s+|; /)) {
+    const you = !oppOnly.test(s.trim());
+    if (you && (m = s.match(new RegExp('draws? ' + N + '?\\s?(?:additional )?cards?(.*)', 'i'))) && !/(opponent|controller|that player) (may )?draws?/i.test(s) && !/would draw/i.test(s)) {
+      add({ k: 'draw', n: /equal to/i.test(s) || /cards equal/i.test(s) ? count((s.match(/equal to (.*)/i) || [, ''])[1]) : amount(m[1], m[2]), disc: /discards? (a|two|three|that many)|then discard/i.test(s + ' ' + txt) ? (num((txt.match(/discards? (\w+) card/i) || [])[1]) || 1) : 0 });
+    } else if (you && /exile the top (\w+ )?cards? of your library/i.test(s) && /(you may (play|cast)|may play)/i.test(txt)) {
+      add({ k: 'draw', n: num((s.match(/top (\w+) cards/i) || [])[1]) || 1, imp: 1 });
+    } else if (you && /(look at|reveal) the top card of your library/i.test(s) && (m = txt.match(/if it's an? ([^,.]*)/i))) { if (!out.some((o) => o.k === 'peek')) add({ k: 'peek', f: filt(m[1]) });
+    } else if (you && /(look at|reveal) the top/i.test(s) && /into your hand/i.test(txt) && !out.some((o) => o.k === 'draw')) add({ k: 'draw', n: 1 });
+    for (const q of s.matchAll(new RegExp('[Cc]reates? ' + N + ' (?:tapped )?(?:and attacking )?(?:legendary )?(?:[A-Z][\\w ,\']+, (?:a|an) )?(?:legendary )?(\\d+|X)/(\\d+|X) ([^.]*?)creature tokens?([^.]*)|, (?:then |and )?' + N + ' (\\d+)/(\\d+) ([^.]*?)creature tokens?([^.]*)|and ' + N + ' (\\d+)/(\\d+) ([^.]*?)creature tokens?([^.]*)', 'g'))) {
+      const g = q[1] ? q.slice(1, 6) : q[6] ? q.slice(6, 11) : q.slice(11, 16);
+      if (/opponent creates|controller creates/i.test(s)) break;
+      add({ k: 'token', n: amount(g[0], g[4]), p: g[1] === 'X' ? 3 : +g[1], t: g[2] === 'X' ? 3 : +g[2], subs: [...g[3].matchAll(/\b[A-Z][a-z]+\b/g)].map((x) => x[0]), art: /artifact/.test(g[3]), haste: /haste/.test(g[4]), ta: /tapped and attacking|and attacking/.test(s) ? 1 : 0, ds: /double strike/.test(g[4]) });
+    }
+    if ((m = s.match(new RegExp('creates? ' + N + ' (?:tapped )?Treasure tokens?(.*)', 'i')))) add({ k: 'treasure', n: amount(m[1], m[2]) });
+    if (/creates? .*tokens?.*(that's|that are) (a )?cop/i.test(s)) add({ k: 'copy' });
+    if ((m = s.match(new RegExp('puts? ' + N + ' (?:additional )?\\+1/\\+1 counters? on (.*)', 'i')))) {
+      const g = m[2];
+      add({ k: 'ctr', n: amount(m[1], g), on: /^each/i.test(g) ? 'each' : /^(~|it\b|itself)/i.test(g) && self !== 'spell' ? 'self' : 'one', f: /^each/i.test(g) ? filt(g) : null });
+    }
+    if ((m = s.match(/proliferate(?: (twice|three times|X times))?/i))) add({ k: 'prolif', n: m[1] === 'twice' ? 2 : m[1] === 'three times' ? 3 : 1 });
+    if (/double the number of (\+1\/\+1 )?counters|double the number of each kind/i.test(s)) add({ k: 'dblctr', on: /on each|on any number/i.test(s) ? 'each' : 'self' });
+    if ((m = s.match(/(?:put|place) (?:a|an|another) (?!\+1)(\w+) counters? on ~/i))) add({ k: 'chg', n: 1 });
+    if ((m = s.match(/creatures you control (?:get|each get) \+(\d+|X)\/\+(\d+|X)/i)) && /until end of turn/i.test(s)) add({ k: 'pump', p: m[1] === 'X' ? amount('X', s) : +m[1] });
+    else if (/gains? double strike/i.test(s)) add({ k: 'ds1' });
+    else if ((m = s.match(/target creature gets \+(\d+)\/\+\d+/i))) add({ k: 'pump1', p: +m[1] });
+    if (/becomes? the monarch/i.test(s) && !/opponent becomes/i.test(s) && !/until an opponent/i.test(s)) add({ k: 'monarch' });
+    if (/additional combat phase/i.test(s)) add({ k: 'combat' });
+    if (/take an extra turn/i.test(s)) add({ k: 'extra' });
+    if ((m = s.match(/search your library for (up to )?(\w+)?[^.]*?\b(land|Plains|Island|Swamp|Mountain|Forest)\b[^.]*/i)) && !/each player/i.test(s)) {
+      const full = txt.slice(txt.indexOf(m[0]));
+      const bf = /onto the battlefield/i.test(full), hand = /into your hand/i.test(full);
+      const n = num(m[2]) || 1;
+      if (bf && hand && n >= 2) { add({ k: 'land', n: n - 1, tap: 1 }); add({ k: 'landhand', n: 1 }); } else if (bf) add({ k: 'land', n, tap: /tapped/i.test(full) ? 1 : 0, any: !/basic/i.test(m[0]) }); else if (hand) add({ k: 'landhand', n });
+    } else if (/search your library for/i.test(s) && !/each player|opponent/i.test(s)) add({ k: 'tutor', f: filt((s.match(/search your library for ([^,.]*)/i) || [, ''])[1]), bf: /onto the battlefield/i.test(txt) });
+    if (/put (a|up to \w+) (basic )?land cards? from your hand onto the battlefield/i.test(s)) add({ k: 'extraland' });
+    if ((m = s.match(/you gain (\d+|X) life/i))) add({ k: 'life', n: num(m[1]) || 2 });
+    if ((m = s.match(/(?:each opponent|opponents?)(?:[^.]*?) loses? (\d+|X) life/i))) add({ k: 'dmg', n: 3 * (num(m[1]) || 2) });
+    else if ((m = s.match(/deals? (\d+|X) damage to (each opponent|each player|any target|target (?:player|opponent)|that player)/i))) add({ k: 'dmg', n: (num(m[1]) || { per: 'X' }), each: /^each/i.test(m[2]) ? 3 : 1, any: /any target/i.test(m[2]) });
+    if (/return ~ to its owner's hand|return it to its owner's hand/i.test(s) && self === 'end') add({ k: 'bounce' });
+    if (/return (target|up to \w+ target|all|each) [^.]*creature cards?[^.]*from (your|a) graveyard to the battlefield/i.test(s)) add({ k: 'reanimate' });
+  }
+  return out;
+}
+const KW = /^(flying|first strike|double strike|deathtouch|haste|hexproof|indestructible|lifelink|menace|reach|trample|vigilance|flash|defender|ward.*|protection.*|shroud|fear|intimidate|skulk|shadow|horsemanship|prowess|changeling|cascade|convoke|devoid|partner.*|choose a background|.*walk|infect|wither|toxic \d+|undying|persist|exalted|flanking|storm|delve|improvise|riot|evolve|training|mentor|dethrone|melee|myriad|extort|unleash|split second|fuse|enchant .*|friends forever|doctor's companion|daybound|nightbound|decayed|compleated|living weapon|for mirrodin!|read ahead|split second)$/i;
+
+function compile(sc, over) {
+  const faces = sc.card_faces && sc.card_faces.length ? sc.card_faces : null;
+  const f0 = faces ? { ...sc, ...faces[0] } : sc;
+  const name = sc.name, tl = f0.type_line || '', mainT = tl.split(' — ')[0];
+  const c = { name, short: f0.name || name, cost: parseCost(f0.mana_cost || ''), cmc: sc.cmc || 0, tl, land: /Land/.test(mainT), cre: /Creature/.test(mainT), leg: /Legendary/.test(mainT), perm: !/Instant|Sorcery/.test(mainT), basic: /Basic/.test(mainT),
+    subs: (tl.split(' — ')[1] || '').split(' ').filter(Boolean), kinds: ['Creature', 'Artifact', 'Enchantment', 'Land', 'Instant', 'Sorcery', 'Planeswalker'].filter((k) => mainT.includes(k)).map((k) => k.toLowerCase()),
+    ci: (sc.color_identity || []).reduce((a, x) => a | CI[x], 0), p: parseInt(f0.power) || 0, t: parseInt(f0.toughness) || 0,
+    mana: null, tr: [], act: [], ench: [], roles: new Set(), reads: [], unread: [], skip: [], hold: 0, less: [], anth: [], ch: null, kw: {} };
+  if (c.cmc == null) c.cmc = 0;
+  const nm = [f0.name || name, (f0.name || name).split(',')[0]].filter((x) => x.length > 2);
+  let txt = (f0.oracle_text || '').replace(/\([^)]*\)/g, '').replace(/[’]/g, "'");
+  for (const n of nm) txt = txt.replace(new RegExp(esc(n) + "(?![\\w])", 'g'), '~');
+  txt = txt.replace(/\b[Tt]his (creature|artifact|enchantment|land|permanent|Saga|Equipment|Aura|Vehicle|planeswalker|token)\b/g, '~');
+  c.text = f0.oracle_text || '';
+  const txt0 = txt;
+  txt = txt.replace(/\[([+−-]?\d+|0)\]:/g, '$1:');
+  txt = txt.replace(/(choose [^\n]*?—)((?:\n• [^\n]*)+)/gi, (_, a, b) => { const bs = b.split('\n• ').filter(Boolean).map((z) => z.replace(/^[A-Z][\w' ]{2,25} — /, '').replace(/^\{[^}]+\} — /, '')); const k = bs.find((z) => effects(z, 'perm').some((e) => /draw|token|ctr|land|prolif|treasure|tutor/.test(e.k))) || bs[0]; return k.charAt(0).toLowerCase() + k.slice(1); });
+  const low = txt0.toLowerCase();
+  if (/changeling/i.test(txt)) c.kw.all = 1;
+  if (/\bhaste\b/i.test(txt.split('\n').filter((l) => l.split(',').every((w) => KW.test(w.trim()))).join(','))) c.kw.haste = 1;
+  if (/double strike/i.test(txt.split('\n').filter((l) => l.split(',').every((w) => KW.test(w.trim()))).join(','))) c.kw.ds = 1;
+  if (/\bdefender\b/i.test(txt)) c.kw.def = 1;
+  const addMana = (n, mask) => { c.mana = c.mana ? { n: Math.max(c.mana.n, n), mask: c.mana.mask | mask } : { n, mask }; };
+  for (const s of c.subs) if (BASIC[s] && c.land) addMana(1, BASIC[s]);
+  if (/\*/.test(f0.power || '')) { const m = txt.match(/power(?: and toughness)? (?:is|are)(?: each)? equal to ([^.]*)/i); c.dyn = m ? count(m[1]) : { per: 'two' }; }
+  const lines = txt.split('\n').map((l) => l.trim()).filter(Boolean);
+  const isSpell = !c.perm;
+  const spellFx = [];
+  for (let l of lines) {
+    const orig = l; let m, used = false;
+    if (/\bbattle cry\b/i.test(l) && l.length < 60) { c.tr.push({ ev: 'atk', fx: [{ k: 'pump', p: 1 }] }); l = l.replace(/,?\s*battle cry/i, ''); if (!l.trim()) continue; }
+    if ((m = l.match(/^Mobilize (\d+)/i))) { c.tr.push({ ev: 'atk', fx: [{ k: 'dmg', n: +m[1] }] }); continue; }
+    if (l.split(/,\s*/).every((w) => KW.test(w.trim()))) continue;
+    if ((m = l.match(/^(?:Flashback|Dash|Equip|Kicker|Multikicker|Cycling|Overload|Evoke|Escape|Foretell|Morph|Disguise|Unearth|Embalm|Eternalize|Encore|Ninjutsu|Crew|Reconfigure|Suspend|Madness|Buyback|Plot|Bestow|Echo|Cumulative|Entwine|Blitz|Mutate|Emerge|Fortify|Basic landcycling|\w+cycling|Level up|Hideaway|Affinity|Bushido|Soulshift|Afterlife|Fabricate|Modular|Annihilator|Casualty|Squad|Offspring|Impending|Warp|Mobilize|Harmonize|Prototype|Backup|Bargain|Gift|Connive|Station|Freerunning|Spectacle|Surge|Miracle|Rebound|Retrace|Jump-start|Aftermath|Undaunted|Assist|Strive|Replicate|Awaken|Craft|Commander ninjutsu|Companion|Outlast|Scavenge|Devour|Graft|Sunburst|Renown|Exploit|Specialize|Web-slinging|Waterbend|Firebending)\b(.*)/i)) && !/^(Connive|Mobilize)/.test(l) || /^(If this spell was|Choose one|Choose two|•)/i.test(l) && !isSpell) {
+      if (/^Flashback/i.test(l)) { const k = l.match(/((?:\{[^}]+\})+)/); if (k) c.fb = parseCost(k[1]); }
+      if (/^Equip/i.test(l)) { const k = l.match(/((?:\{[^}]+\})+)/); c.equip = k ? parseCost(k[1]) : { g: 2, pips: [], x: 0 }; }
+      if ((m = l.match(/^Affinity for (.+)/i))) { c.less.push({ self: 1, n: { per: 'f', f: filt(m[1].replace(/s\b/g, (x) => x)) } }); c.reads.push('Cheaper for each ' + m[1].replace(/s\.?$/i, '').toLowerCase() + ' you control'); }
+      if ((m = l.match(/^Fabricate (\d+)/i))) c.tr.push({ ev: 'etb', fx: [{ k: 'token', n: +m[1], p: 1, t: 1, subs: ['Servo'], art: 1 }] });
+      if (/^(Kicker|Multikicker|Overload|Hideaway|Modular)/i.test(l)) c.skip.push(l.split(/[ {—]/)[0]);
+      continue;
+    }
+    if (/becomes level/i.test(l)) { c.skip.push('Class levels'); continue; }
+    // saga chapters
+    if ((m = l.match(/^([IVX]+(?:, [IVX]+)*) — (.*)/)) && /Saga/.test(tl)) {
+      const R = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7 }; c.ch = c.ch || [];
+      const fx = effects(m[2], 'saga'); m[1].split(', ').forEach((r) => { c.ch[R[r] - 1] = fx; }); if (!fx.length) c.unread.push(orig); continue;
+    }
+    if (/it gets \+1\/\+0 until end of turn for each other attacking creature that shares/i.test(l)) { c.animo = 1; continue; }
+    l = l.replace(/^[A-Z][\w' !-]{2,30} — (?=[A-Z~{])/, (x) => /^(Activate|Choose)/.test(x) ? x : '');
+    // planeswalker
+    if ((m = l.match(/^([+−-]?\d+|0): (.*)/)) && /Planeswalker/.test(tl)) {
+      if (/^(\+|0)/.test(m[1]) && !c.pw) { const fx = effects(m[2], 'pw'); if (fx.length) { c.pw = 1; c.tr.push({ ev: 'main', fx }); } else c.unread.push(orig); } else c.skip.push('Other loyalty abilities'); continue;
+    }
+    // cost reducers
+    if ((m = l.match(/^(.*?)spells? you cast( of the chosen type)?(?: that [^.]*?)? costs? \{(\d)\} less/i)) || (m = l.match(/^(.*?)spells? (of the chosen type )?you cast costs? \{(\d)\} less/i))) { c.less.push({ n: +m[3], f: filt(m[1] + (m[2] || '')) }); continue; }
+    if ((m = l.match(/~ costs? \{(\d|X)\} less to cast(.*)|This spell costs? \{(\d|X)\} less to cast(.*)/i))) { const g = m[2] || m[4] || ''; if (/opponent/i.test(g)) c.less.push({ self: 1, n: 1 }); else c.less.push({ self: 1, n: amount('a', g) }); continue; }
+    // mana abilities
+    if ((m = l.match(/^([^:"]*\{T\}[^:"]*): Add ([^.]*)/))) {
+      if (/sacrifice/i.test(m[1]) && !/treasure/i.test(tl)) { c.petal = 1; continue; }
+      const sig = (m[1].match(/\{(\d)\}/) || [])[1]; let n = 1, mask = 0; const a = m[2];
+      if (/any (one )?color|any combination|any type|commander's color|chosen color/i.test(a)) { mask = 31; n = num((a.match(/^(\w+) mana/i) || [])[1]) || 1; } else {
+        const parts = a.split(/ or |, /); n = Math.max(...parts.map((p) => (p.match(/\{[WUBRGC]\}/g) || []).length || (/\{(\d)\}/.test(p) ? 1 : 0)), 1);
+        for (const k of a.matchAll(/\{([WUBRG])\}/g)) mask |= CI[k[1]];
+      }
+      if (/for each|equal to|amount of/i.test(a)) n = Math.max(n, 3);
+      if (sig) n = Math.max(1, n - +sig);
+      addMana(n, mask); continue;
+    }
+    if (c.land || c.mana) {
+      if (/enters?( the battlefield)? tapped/i.test(l) && /~|enters tapped/i.test(l) || /^As ~ enters/i.test(l) || /If you don't, (~|it) enters tapped/i.test(l)) {
+        if (/unless you control (.*)/i.test(l)) {
+          const q = l.match(/unless you control ([^.]*)/i)[1];
+          if (/two or more basic/i.test(q)) c.tapIf = { basics: 2 }; else if (/two or fewer other/i.test(q)) c.tapIf = { maxl: 2 }; else if (/two or more other/i.test(q)) c.tapIf = { minl: 2 }; else { const mk = Object.keys(BASIC).filter((b) => q.includes(b)).reduce((a, b) => a | BASIC[b], 0); c.tapIf = mk ? { type: mk } : { always: 1 }; }
+        } else if (/opponents/i.test(l)) c.tapIf = null;
+        else if (/reveal/i.test(l)) c.tapIf = { rev: Object.keys(BASIC).filter((b) => l.includes(b)).reduce((a, b) => a | BASIC[b], 0) };
+        else if (/pay \d+ life/i.test(l)) c.tapIf = null;
+        else if (/turn/i.test(l)) c.tapIf = { maxl: 2 };
+        else if (/tapped/i.test(l)) c.tapIf = { always: 1 };
+        if (!/^When/i.test(l)) continue;
+      }
+    }
+    // activated
+    if ((m = l.match(/^([^:"]{1,90}): (.*)/)) && /\{|sacrifice|discard|tap|pay|remove|exile/i.test(m[1])) {
+      if (/activate only if an opponent/i.test(l)) { c.skip.push('Ability that depends on opponents'); continue; }
+      const fx = effects(m[2], 'act'), cost = parseCost(m[1]), sac = /sacrifice ~/i.test(m[1]);
+      if (c.land && sac && fx.some((e) => e.k === 'land') && !/\{\d/.test(m[1])) { c.fetch = { tap: /tapped/i.test(m[2]) ? 1 : 0, types: Object.keys(BASIC).filter((b) => m[2].includes(b)).reduce((a, b) => a | BASIC[b], 0) }; continue; }
+      if (/sacrifice (a|an|another|two)|discard|remove|exile|pay \d+ life|tap (an|two|three)/i.test(m[1]) || (sac && !fx.some((e) => e.k === 'land')) || c.land) { c.skip.push('Ability with an extra cost'); continue; }
+      const good = fx.filter((e) => /draw|token|ctr|prolif|land|treasure|dblctr/.test(e.k));
+      if (good.length) c.act.push({ cost, tap: /\{T\}/.test(m[1]), sac, fx: good }); else c.skip.push('An activated ability');
+      continue;
+    }
+    // triggers
+    if (isSpell && /^(When|Whenever|At) /.test(l)) { const fx = effects(l, 'spell'); if (fx.length) spellFx.push(...fx); else c.skip.push('A delayed effect'); continue; }
+    if ((m = l.match(/^(When|Whenever|At the beginning of|At) (.*)$/))) {
+      let rest = m[2], cond = null; let cut = rest.search(/, (?=[a-zA-Z~{])/);
+      // keep commas inside lists ("a, b, or c enters")
+      const ev0 = rest.match(/^(.*?(?:enters|attacks?|dies|cast[s]? [^,]*|damage to [^,]*|upkeep|step|combat on your turn|each combat|phase|each turn|turn|control|spell|library|graveyard|battlefield|counters? [^,]*|life|card|attacking|untapped|token|blocked|sacrificed|tapped|play(?:ed)? [^,]*|main)[^,]*), (.*)$/);
+      let head = ev0 ? ev0[1] : cut > 0 ? rest.slice(0, cut) : rest, body = ev0 ? ev0[2] : cut > 0 ? rest.slice(cut + 2) : '';
+      const iff = body.match(/^if ([^,]*), (.*)$/i); if (iff) { cond = iff[1]; body = iff[2]; }
+      if (/(whenever|when|as) ~ /i.test(body) === false) {}
+      let evs = [], f = null, oth = /another|other/i.test(head) && !/~ or another/i.test(head), dead = false;
+      if (/\bdies\b|is put into a graveyard|leaves the battlefield|is sacrificed|you sacrifice/i.test(head)) { c.skip.push('Death and sacrifice triggers'); continue; }
+      if (/opponent|defending|a player casts|an enchanted player|becomes the target|blocks|becomes blocked|is dealt damage|is prevented|attacks you/i.test(head) && !/to (a|an|one or more) (player|opponent)|your opponents|one of your/i.test(head)) { c.skip.push('Triggers that need opponents'); continue; }
+      if (/monarch's end step/i.test(head)) { c.skip.push('Repeats the monarch draw'); if (/your commander/i.test(txt) === false) c.tr.push({ ev: 'end', cond: { mon: 1 }, fx: [{ k: 'draw', n: 1 }] }); else c.tr.push({ ev: 'end', cond: { mon: 1 }, fx: [{ k: 'draw', n: 1 }] }); continue; }
+      if (/^~[^,]*? enters?|^~ enters/i.test(head) && !/~ or another/i.test(head)) evs.push('etb');
+      if (/~ or another/i.test(head)) evs.push('etb', 'enter');
+      else if (/^(another|a|an|one or more|a nontoken|your commander).*enters?/i.test(head) || / you control enters?| enters? (the battlefield )?under your control/i.test(head) && !evs.length) evs.push(/\blands?\b/i.test(head) && !/creature/i.test(head) ? 'landfall' : 'enter');
+      if (evs.includes('enter')) f = filt(head.replace(/~ or another/, '').replace(/enters.*/, ''));
+      if (/cast/i.test(head) && /you cast|you first cast/i.test(head)) { evs.push('cast'); f = filt(head); if (/your second/i.test(head)) f.second = 1; }
+      if (/~ (enters or )?attacks|~ .*attacks/i.test(head) || /~ deals combat damage/i.test(head) || /equipped creature (attacks|deals combat)|enchanted creature (attacks|deals combat)/i.test(head)) evs.push('atk');
+      else if (/you attack|one or more (other )?[^,]*(creatures|[A-Z]\w+s)[^,]* (attack|deal)/i.test(head) || /your commander deals/i.test(head)) { evs.push('uatk'); if (/your commander/i.test(head)) c.ncmd = 1; }
+      else if (/(a|another|an) [^,]*(attacks|deals combat damage)/i.test(head)) { evs.push('eatk'); f = filt(head.replace(/(attacks|deals).*/, '')); }
+      if (/your upkeep|each upkeep|each player's upkeep|your draw step|first main|precombat main|your next upkeep/i.test(head)) evs.push('up');
+      if (/combat on your turn|each combat/i.test(head)) evs.push('combat');
+      if (/your end step|each end step|the end step/i.test(head)) evs.push('end');
+      if (/draw your (second|third) card/i.test(head)) evs.push('draw2'); else if (/you draw a card/i.test(head)) evs.push('draw');
+      if (/you gain life/i.test(head)) evs.push('life');
+      if (/become the monarch/i.test(head)) evs.push('mon');
+      if (cond) {
+        let q;
+        if ((q = cond.match(/another ([A-Z]\w+|creature) entered/))) cond = { ent: filt(q[1]) };
+        else if (/monarch/i.test(cond)) cond = /no monarch/.test(cond) ? { nomon: 1 } : { mon: 1 };
+        else if ((q = cond.match(/you control (\w+) or more (.*)/i))) cond = { ctl: filt(q[2]), n: num(q[1]) || 3 };
+        else if (/~ attacked/i.test(cond)) cond = { atk: 1 };
+        else if (/opponent|player/i.test(cond)) { c.skip.push('Triggers that need opponents'); continue; } else cond = null;
+      }
+      let fx = effects(body, evs.includes('end') ? 'end' : 'perm');
+      const tail = body.match(/Then if you control (\w+) or more ([^,]*), (.*)/i);
+      let extra = null;
+      if (tail) { fx = effects(body.replace(tail[0], ''), 'perm'); extra = { cond: { ctl: filt(tail[2]), n: num(tail[1]) || 3 }, fx: effects(tail[3], 'perm') }; }
+      if (evs.length && fx.length) { for (const ev of evs) { c.tr.push({ ev, f: ev === 'enter' || ev === 'cast' || ev === 'eatk' ? f : null, oth, cond, fx, once: /only once each turn|first .* each turn|one or more/i.test(l) ? 1 : 0 }); if (extra) c.tr.push({ ev, cond: extra.cond, fx: extra.fx }); } } else if (/target .*opponent|you don't control|tap target|exile (another )?target|destroy|can't block|gain control|menace|can't attack|can't be blocked|scry|surveil|untap|gains? |prevent|phase|look at|transform|explore|investigate|reveal/i.test(body)) c.skip.push('Effect on opponents or combat tricks'); else c.unread.push(orig);
+      continue;
+    }
+    // statics
+    if (!isSpell) {
+      if ((m = l.match(/^(.*?)(?:creatures?|[A-Z]\w+s?|tokens?)(.*?) you control( of the chosen type)?(?: each)? (?:get|gets) \+(\d+)\/\+(\d+)(.*)/i)) && !/until end/i.test(l)) {
+        const ff = filt((l.split(/ gets? /)[0]) ); const cm = /^Commander/i.test(l); if (/token/i.test(l.split(/gets? /)[0])) ff.token = 1;
+        const fe = m[6].match(/for each (.*)/i); c.anth.push({ p: +m[4], f: cm ? { cmdr: 1 } : ff, oth: /^other/i.test(l), per: fe ? count(fe[1]) : null, haste: /haste/i.test(m[6]), ds: /double strike/i.test(m[6]) });
+        if ((m = l.match(/enters with (\w+) \w+ counters? on it for each ([^.]*)/i))) c.chg0 = count(m[2]); continue;
+      }
+      if ((m = l.match(/^~ gets \+(\d+)\/\+\d+ for each (.*)/i))) { c.dyn = { ...count(m[2]), mul: +m[1] }; continue; }
+      if (/creatures you control have[^.]*haste/i.test(l)) { c.anth.push({ p: 0, f: {}, haste: 1 }); continue; }
+      if (/creatures you control have[^.]*double strike/i.test(l)) { c.anth.push({ p: 0, f: {}, ds: 1 }); continue; }
+      if ((m = l.match(/^(?:Equipped|Enchanted) creature (?:gets \+(\d+|X)\/\+(\d+|X))?(.*)/i))) { const fe = m[3].match(/for each (.*)/i); if (m[1] || /double strike|haste/i.test(m[3])) c.att = { p: num(m[1]) || 0, per: fe ? count(fe[1]) : null, ds: /double strike/i.test(m[3]), haste: /haste/i.test(m[3]) }; if (m[1] || /double strike|haste/i.test(m[3])) continue; c.skip.push('Attachment effects'); continue; }
+      if ((m = l.match(/~ enters with (\w+) (\+1\/\+1|\w+) counters? on it(?: for each ([^.]*))?/i)) || (m = l.match(/enters with (\w+) (\+1\/\+1|\w+) counters? on it(?: for each ([^.]*))?/i))) { const a = m[3] ? count(m[3]) : amount(m[1]); if (m[2] === '+1/+1') c.ctr0 = a; else c.chg0 = a; continue; }
+      if (/twice that many of those tokens|twice that many .*tokens|double the number of tokens/i.test(l)) { c.dt = 2; used = true; }
+      if (/twice that many (of each of those kinds of )?(\+1\/\+1 )?counters|twice that many .*counters/i.test(l)) { c.dc = 2; used = true; } else if (/that many plus one/i.test(l) && /counter/i.test(l)) { c.dc1 = 1; used = true; }
+      if (/would draw a card[^.]*(draw two|instead draw two)/i.test(l)) { c.dd = 1; used = true; }
+      if (/play (an|two) additional lands?/i.test(l)) { c.xl = /two/i.test(l) ? 2 : 1; used = true; }
+      if (/other creatures? you control enters? with an additional|each (other )?(nontoken )?creature you control enters with (an )?additional/i.test(l)) { c.entctr = 1; used = true; }
+      if (used) continue;
+      if (/opponent|no maximum hand|can't be countered|can't be blocked|can't attack|can't block|spend mana|choose a|As ~ enters|look at the top card|as long as it's|hexproof|indestructible|prevent|attacks each combat|protection|don't untap|under .* control|controls enchanted|ward|flash|no more than|legend rule|unblockable|trample|flying|vigilance|menace|activate/i.test(l)) { c.skip.push('Effects that only matter with opponents'); continue; }
+      const fx = effects(l, 'perm'); if (fx.length) { c.tr.push({ ev: /as (it|~) attacks/i.test(l) ? 'atk' : 'etb', fx }); continue; }
+      if (/^Whenever a creature you control attacks, it gets \+1\/\+0/i.test(l)) { continue; }
+      c.unread.push(orig);
+    } else {
+      const neg = effects(l.replace(/^(Addendum — |• )/, ''), 'spell');
+      if (neg.length) spellFx.push(...neg); else if (!/until end of turn|can't be countered|opponent|counter target|destroy|exile|target|goad|deals|scry|each creature|damage|discard|flashback|cost|choose|regenerate|all creatures/i.test(l)) c.unread.push(orig);
+    }
+  }
+  c.unread = c.unread.filter((l) => { const ok = /\b(draws?|creates?|\+1\/\+1 counters?|add|search|onto the battlefield|costs? \{|extra|additional|double|twice|copy|proliferate|gets? \+)/i.test(l) && !/opponent|target player|each player|graveyard|dies|sacrifice|face (up|down)|level|only/i.test(l); if (!ok) c.skip.push('Parts that need opponents or rare situations'); return ok; });
+  // face-down other side as land
+  if (faces && /modal_dfc/.test(sc.layout || '') && /Land/.test(faces[1].type_line || '') && !c.land) { const m = (faces[1].oracle_text || '').match(/Add \{([WUBRG])\}/); c.back = { n: 1, mask: m ? CI[m[1]] : 0, tap: /enters tapped\./i.test(faces[1].oracle_text || '') }; }
+  // interaction
+  const ttx = (faces && /split|adventure/.test(sc.layout || '') ? faces.map((f) => f.oracle_text).join(' ') : low).toLowerCase();
+  const wipe = /(destroy|exile) (all|each) (other )?(nonland|creature|permanent|nontoken|artifact|attacking)|damage to each (other )?(creature|opponent's creature)|all (other )?creatures get -|each (player|opponent) sacrifices .*(all|creatures)|return (all|each) (other )?(nonland|creature)/.test(ttx);
+  const counter = /counter target (spell|noncreature|creature|activated|instant)|counter that spell|counter up to/.test(ttx);
+  const removal = /(destroy|exile) (up to \w+ )?(another )?target (?!.*(from|in) (a|your|an opponent's) graveyard)|deals? (\d+|x) damage to (any target|target creature|up to)|target creature gets -|put target .* into its owner's library|return (up to \w+ )?target (nonland|creature|permanent).*owner's hand|fights? |gain control of target|the monarch controls enchanted|target player sacrifices|enchanted creature (can't|loses)/.test(ttx);
+  const protect = /creatures you control gain (hexproof|indestructible|protection)|permanents you control gain|phase out|gains? (hexproof|indestructible|protection)/.test(ttx);
+  const gyh = /exile (target|all|each).*graveyard|graveyards? .* exile|can't .* graveyard/.test(ttx);
+  const R = c.roles;
+  if (c.land) R.add('land');
+  if (c.mana && !c.land || spellFx.some((e) => e.k === 'land') || c.act.some((a) => a.fx.some((e) => e.k === 'land')) || c.tr.some((t) => t.fx.some((e) => e.k === 'land' || e.k === 'treasure')) || c.xl) R.add('ramp');
+  if (wipe) R.add('wipe'); if (counter && !c.cre) R.add('counter'); if (removal && !wipe) R.add('removal'); if (protect && !c.cre) R.add('protect'); if (gyh) R.add('gyhate');
+  const all = [...spellFx, ...c.tr.flatMap((t) => t.fx), ...c.act.flatMap((a) => a.fx), ...(c.ch || []).flat().filter(Boolean)];
+  if (all.some((e) => e.k === 'draw' || e.k === 'monarch' || e.k === 'peek')) R.add('draw');
+  if (all.some((e) => e.k === 'token' || e.k === 'copy') || c.dt) R.add('tokens');
+  if (all.some((e) => /^(ctr|prolif|dblctr)$/.test(e.k)) || c.ctr0 || c.dc || c.dc1 || c.entctr) R.add('counters');
+  if (c.anth.length || c.animo || c.att || all.some((e) => e.k === 'pump')) R.add('boost');
+  if (all.some((e) => e.k === 'tutor')) R.add('tutor');
+  c.fx = spellFx; c.inst = /Instant/.test(mainT); c.sac0 = /As an additional cost to cast this spell, sacrifice/i.test(c.text);
+  if (isSpell) {
+    const pro = spellFx.some((e) => /^(draw|token|ctr|prolif|dblctr|monarch|combat|extra|land|landhand|tutor|reanimate|treasure|pump|copy|extraland)$/.test(e.k));
+    if (wipe || counter || ((removal || protect) && !spellFx.some((e) => /^(token|land|tutor|draw)$/.test(e.k))) || !pro) c.hold = 1;
+  } else if (!c.land && !c.cre && removal && !c.tr.length && !c.mana && !c.anth.length) c.hold = 1;
+  if (wipe && !c.cre && !/one-sided|opponents? controls?|you don't control/.test(ttx)) c.hold = 1;
+  if (c.hold && !R.has('wipe') && !R.has('counter') && !R.has('removal') && !R.has('protect')) R.add('other');
+  describe(c);
+  if (over) applyOver(c, over);
+  return c;
+}
+const PER = (a) => typeof a === 'number' ? a : a.per === 'X' ? 'X' : a.per === 'f' ? 'several (scales with your board)' : a.per === 'opp' ? 3 : 'several';
+function say(e) {
+  const n = e.n == null ? 1 : PER(e.n), s = n === 1 ? '' : 's';
+  switch (e.k) {
+    case 'draw': return `draw ${n} card${s}` + (e.disc ? `, discard ${e.disc}` : '');
+    case 'token': return `make ${n} ${e.p}/${e.t} ${e.subs.slice(-1)[0] || ''} token${s}`.replace('  ', ' ');
+    case 'peek': return 'draw the top card if it matches'; case 'treasure': return `make ${n} Treasure${s}`; case 'copy': return 'make a copy of your best creature';
+    case 'ctr': return `put ${n} +1/+1 counter${s} on ${e.on === 'each' ? 'each creature' : e.on === 'self' ? 'itself' : 'your best creature'}`;
+    case 'prolif': return n === 1 ? 'proliferate' : `proliferate ${n} times`; case 'dblctr': return 'double counters'; case 'chg': return 'add a charge counter';
+    case 'pump': return `your creatures get +${PER(e.p)} power this turn`; case 'pump1': return `one creature gets +${e.p} power`; case 'ds1': return 'one creature gets double strike';
+    case 'monarch': return 'become the monarch'; case 'combat': return 'extra combat'; case 'extra': return 'extra turn';
+    case 'land': return `put ${n} land${s} into play`; case 'landhand': return `find ${n} land${s}`; case 'tutor': return 'search for a card'; case 'extraland': return 'put a land into play from hand';
+    case 'life': return `gain ${n} life`; case 'dmg': return 'deal damage'; case 'bounce': return 'return to hand'; case 'reanimate': return 'bring back a creature';
+  } return '';
+}
+const EV = { etb: 'When it enters', enter: 'When another one enters', landfall: 'When you play a land', cast: 'When you cast a matching spell', atk: 'When it attacks', uatk: 'When you attack', eatk: 'For each attacker', up: 'Each turn', main: 'Each turn', combat: 'Each combat', end: 'Each end step', draw2: 'On your second draw each turn', draw: 'When you draw', life: 'When you gain life', mon: 'When you become the monarch' };
+function describe(c) {
+  const r = c.reads;
+  if (c.mana) r.push(`Taps for ${c.mana.n} mana`);
+  if (c.fetch) r.push('Finds a basic land');
+  if (c.fx.length) r.push(c.fx.map(say).join(', '));
+  for (const t of c.tr) r.push(`${EV[t.ev]}${t.cond ? ' (if its condition is met)' : ''}: ${t.fx.map(say).join(', ')}`);
+  for (const a of c.act) r.push(`Spare mana: ${a.fx.map(say).join(', ')}`);
+  if (c.ch) r.push('Saga: ' + c.ch.map((f) => (f || []).map(say).join(', ') || 'nothing I can simulate').join(', then '));
+  for (const a of c.anth) r.push(a.f.cmdr ? `Commanders get +${a.p} power` : `Boosts your creatures by ${a.per ? 'a growing amount' : '+' + a.p}`);
+  if (c.att && (c.att.p || c.att.per || c.att.ds || c.att.haste)) r.push('Boosts one creature'); if (c.animo) r.push('Attackers of a shared type boost each other'); if (c.ctr0) r.push('Enters with +1/+1 counters');
+  if (c.dt) r.push('Doubles your tokens'); if (c.dc) r.push('Doubles counters'); if (c.dc1) r.push('Adds an extra counter'); if (c.dd) r.push('Draws extra cards'); if (c.xl) r.push('Lets you play extra lands');
+  for (const l of c.less) if (!l.self) r.push(`Matching spells cost ${l.n} less`);
+  const hr = { wipe: 'Board wipe, kept in hand', counter: 'Counterspell, kept in hand', removal: 'Removal, kept in hand', protect: 'Protection, kept in hand', other: 'Kept in hand, nothing to do without opponents' };
+  if (c.hold) for (const k in hr) if (c.roles.has(k)) { r.push(hr[k]); break; }
+  if (!r.length) r.push(c.cre ? `A ${c.p}/${c.t} that attacks` : 'Nothing I can simulate');
+  c.conf = c.unread.length ? 'guess' : 'ok';
+}
+/* user correction: {role, n, when:'cast'|'turn', p, t} */
+function applyOver(c, o) {
+  if (o.role === 'asis') { c.conf = 'ok'; return; }
+  Object.assign(c, { tr: [], act: [], fx: [], ch: null, anth: [], hold: 0, less: [], ctr0: null, chg0: null, dt: 0, dc: 0, dc1: 0, dd: 0, entctr: 0, xl: 0, att: null, unread: [], skip: [], reads: [] });
+  if (!c.land) c.mana = null;
+  const keep = c.land ? ['land'] : []; c.roles = new Set(keep); const n = Math.max(1, +o.n || 1);
+  const put = (e) => { if (c.perm) c.tr.push({ ev: o.when === 'turn' ? 'up' : 'etb', fx: [e] }); else c.fx.push(e); };
+  if (o.role === 'draw') { put({ k: 'draw', n }); c.roles.add('draw'); }
+  if (o.role === 'tokens') { put({ k: 'token', n, p: +o.p || 1, t: +o.p || 1, subs: [] }); c.roles.add('tokens'); }
+  if (o.role === 'counters') { put({ k: 'ctr', n, on: 'one' }); c.roles.add('counters'); }
+  if (o.role === 'ramp') { if (c.perm) c.mana = { n, mask: 31 }; else c.fx.push({ k: 'land', n, tap: 1 }); c.roles.add('ramp'); }
+  if (o.role === 'boost') { if (c.perm) c.anth.push({ p: n, f: {} }); else c.fx.push({ k: 'pump', p: n }); c.roles.add('boost'); }
+  if (o.role === 'hold') { c.hold = c.cre ? 0 : 1; c.roles.add('removal'); }
+  if (o.role === 'none' && !c.perm) { c.hold = 1; c.roles.add('other'); }
+  describe(c); c.conf = 'ok'; c.fixed = 1;
+}
+
+/* ---------- playing games ---------- */
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function prep(cards, cmds) { // cards: compiled list (library), cmds: compiled
+  const ci = cmds.reduce((a, c) => a | c.ci, 0), tally = {};
+  for (const c of [...cards, ...cmds, ...cmds, ...cmds]) if (c.cre) for (const s of c.subs) tally[s] = (tally[s] || 0) + 1;
+  const chosen = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0] || 'Human';
+  const uniq = [...new Set([...cards, ...cmds])]; uniq.forEach((c, i) => { c.i = i; });
+  return { cards, cmds, ci, chosen, uniq };
+}
+function play(D, o, seed, log) {
+  const R = rng(seed), T = o.turns || 10;
+  const S = { lib: D.cards.slice(), hand: [], gy: [], bf: [], lands: [], cz: D.cmds.slice(), tax: 0, tre: 0, mon: false, dmg: 0, life: 40, drawn: 0, extra: 0, ev: 0, kills: 0 };
+  const pool = new Int16Array(32), W = []; let turn = 0, castsT = 0, landsLeft = 0, units = 0, entered = [], drawsT = 0, pumpT = 0, attackersN = 0, combats = 0, log1 = null, lastCtr = null;
+  const say1 = (s) => { if (log1) log1.push(s); };
+  const shuffle = () => { const a = S.lib; for (let i = a.length - 1; i > 0; i--) { const j = R() * (i + 1) | 0; const x = a[i]; a[i] = a[j]; a[j] = x; } };
+  const isT = (c, subs, s) => c.kw && c.kw.all || subs.includes(s);
+  function mt(f, x, tok) { // x: {c, subs, n}
+    if (!f) return true; const c = x.c, subs = x.subs || c.subs;
+    if (f.cmdr) return !!x.cmd; if (f.nontoken && tok) return false; if (f.token && !tok) return false;
+    if (f.leg && !c.leg) return false; if (f.noncre && c.cre) return false; if (f.min && c.cmc < f.min) return false; if (f.max && c.cmc > f.max) return false;
+    if (f.chosen) return isT(c, subs, D.chosen);
+    if (f.subs) return f.subs.some((s) => isT(c, subs, s));
+    if (f.kinds) return f.kinds.some((k) => c.kinds.includes(k));
+    return true;
+  }
+  const cnt = (f, ex) => { let n = 0; for (const x of S.bf) if (mt(f, x, x.tok)) n += x.n; if (f && f.kinds && f.kinds.includes('land')) n += S.lands.length; if (ex && ex.n === 1 && mt(f, ex, ex.tok)) n--; return n; };
+  const nCre = () => { let n = 0; for (const x of S.bf) if (x.c.cre) n += x.n; return n; };
+  function amt(a, x, X) {
+    if (typeof a === 'number') return a; if (!a) return 0; let v;
+    switch (a.per) { case 'hand': v = S.hand.length; break; case 'ctr': v = x ? x.ctr : 0; break; case 'chg': v = x ? x.chg : 0; break; case 'opp': v = 3; break; case 'pow': v = x ? power(x) : 2; break; case 'tou': v = x ? Math.max(1, power(x) - x.c.p + x.c.t) : 2; break; case 'atk': v = Math.max(0, attackersN - 1); break; case 'gy': v = Math.min(6, S.gy.length); break; case 'X': v = X || 2; break; case 'f': v = cnt(a.f.kinds || a.f.subs || a.f.chosen || a.f.leg ? a.f : { kinds: ['creature'] }, a.other ? x : null); break; default: v = 2; }
+    return Math.min(60, v * (a.mul || 1));
+  }
+  let pd = 0;
+  function power(x) { if (pd > 2) return 1; pd++; const v = power0(x); pd--; return v; }
+  function power0(x) {
+    let p = (x.p != null ? x.p : x.c.p) + x.ctr; if (x.c.dyn && !x.tok) p += amt({ ...x.c.dyn }, x);
+    for (const y of S.bf) for (const a of y.c.anth) if (!(a.oth && y === x && x.n === 1) && mt(a.f, x, x.tok)) p += a.per ? a.p * amt(a.per, y) : a.p;
+    if (x.att) for (const y of x.att) p += y.c.att.per ? (y.c.att.p || 1) * amt(y.c.att.per, x) : y.c.att.p;
+    return Math.max(0, p);
+  }
+  const hasKw = (x, k) => x.c.kw[k] || x[k] || S.bf.some((y) => y.c.anth.some((a) => a[k] && mt(a.f, x, x.tok))) || x.att && x.att.some((y) => y.c.att[k]);
+  const best = () => { let b = null, bp = -1; for (const x of S.bf) if (x.c.cre && x.n === 1) { const p = power(x) + (x.cmd ? 2 : 0) + (x.tok ? -1 : 0); if (p > bp) { bp = p; b = x; } } if (!b) { const s = S.bf.find((x) => x.c.cre && x.n > 1); if (s) { s.n--; b = { ...s, n: 1 }; S.bf.push(b); } } return b; };
+  const sumBf = (k) => { let v = 0; for (const x of S.bf) v += x.c[k] || 0; return v; };
+  function addCtr(x, n) { if (!x || n <= 0) return; let m = n + sumBf('dc1'); for (const y of S.bf) if (y.c.dc) m *= 2; x.ctr = Math.min(400, x.ctr + Math.min(200, m)); }
+  function draw(n, natural) {
+    for (let i = 0; i < n; i++) { let k = 1; if (!natural && S.bf.some((x) => x.c.dd)) k = 2;
+      for (let j = 0; j < k; j++) { const c = S.lib.pop(); if (!c) return; S.hand.push({ c, t: turn }); S.drawn++; if (!natural) S.extra++; drawsT++; if (o.seen) o.seen[c.i]++; if (log1) say1('Drew ' + c.short + '.'); if (drawsT === 2) fire('draw2'); fire('draw'); } }
+  }
+  function getLand(tap, types, toHand) { // pick a basic for the color we lack
+    const have = lmask(), need = D.ci & ~have; let bi = -1, bs = -1;
+    for (let i = 0; i < S.lib.length; i++) { const c = S.lib[i]; if (!c.land || !(c.basic)) continue; const mk = c.mana ? c.mana.mask : 0; if (types && !(mk & types)) continue; const s = (mk & need ? 10 : 0) + need2(mk); if (s > bs) { bs = s; bi = i; } }
+    if (bi < 0) return null; const c = S.lib.splice(bi, 1)[0]; if (o.seen) o.seen[c.i]++;
+    if (toHand) S.hand.push({ c, t: turn }); else { S.lands.push({ c }); if (!tap) addUnits(c.mana.n, c.mana.mask); landed(); } return c;
+  }
+  const lmask = () => { let m = 0; for (const l of S.lands) if (l.c.mana) m |= l.c.mana.mask; for (const x of S.bf) if (x.c.mana) m |= x.c.mana.mask; return m; };
+  const need2 = (mk) => { let s = 0; for (const h of S.hand) for (const p of h.c.cost.pips) if (p & mk) s++; for (const c of S.cz) for (const p of c.cost.pips) if (p & mk) s++; return Math.min(9, s); };
+  const addUnits = (n, mask) => { pool[mask & 31] += n; units += n; };
+  function landed() { fire('landfall'); }
+  function token(e, x, X) {
+    let n = amt(e.n, x, X); for (const y of S.bf) if (y.c.dt) n *= y.c.dt; n = Math.min(n, 100); if (n <= 0) return;
+    const c = { name: (e.subs.slice(-1)[0] || 'Creature') + ' token', short: (e.subs.slice(-1)[0] || 'Creature') + ' token', cre: true, subs: e.subs, kinds: e.art ? ['creature', 'artifact'] : ['creature'], kw: { haste: e.haste, ds: e.ds }, p: e.p, t: e.t, tr: [], act: [], anth: [], less: [], cmc: 0, cost: { g: 0, pips: [], x: 0 } };
+    let st = S.bf.find((y) => y.tok && y.turn === turn && y.ctr === 0 && !y.att && y.c.name === c.name && y.c.p === c.p && y.c.t === c.t && !!y.c.kw.haste === !!e.haste);
+    const add = sumBf('entctr'); if (e.ta) st = null; if (st && !add) st.n += n; else { st = { c, n, ctr: 0, chg: 0, turn, tok: true }; S.bf.push(st); if (add) addCtr(st, add); if (e.ta && inAtk) ta.push(st); }
+    say1(`Made ${n} ${e.p}/${e.t} ${c.name}${n > 1 ? 's' : ''}.`); entered.push({ c, tok: true });
+    fire('enter', { c, tok: true, n: 1 }, n, st);
+  }
+  function run(fx, x, X) {
+    for (const e of fx) { if (++S.ev > 700) return;
+      switch (e.k) {
+        case 'draw': { const n = Math.min(20, amt(e.n, x, X)); draw(n); for (let i = 0; i < (e.disc || 0) && S.hand.length; i++) discard(); break; }
+        case 'token': token(e, x, X); break;
+        case 'peek': { const c = S.lib[S.lib.length - 1]; if (c && mt(e.f, { c })) draw(1); break; }
+        case 'treasure': S.tre += amt(e.n, x, X); say1('Made Treasure.'); break;
+        case 'copy': { const b = best(); if (x && x.cpT === turn || S.bf.length > 45) break; if (x) x.cpT = turn; if (b && !b.cmd) { S.bf.push({ c: b.c, p: b.p, n: 1, ctr: 0, chg: 0, turn, tok: true, cpT: turn }); entered.push({ c: b.c, tok: true }); say1('Copied ' + b.c.short + '.'); } break; }
+        case 'ctr': { const n = amt(e.n, x, X); if (e.on === 'each') { for (const y of S.bf) if (y.c.cre && mt(e.f, y, y.tok)) addCtr(y, n); say1(`Put ${n} +1/+1 counter${n > 1 ? 's' : ''} on each creature.`); } else { const y = e.on === 'self' && x && x.c.cre ? x : best(); if (y && n > 0) { const b4 = y.ctr; addCtr(y, n); lastCtr = y; say1(`${y.c.short} gets ${y.ctr - b4} +1/+1 counter${y.ctr - b4 > 1 ? 's' : ''}.`); } } break; }
+        case 'prolif': for (let i = 0; i < e.n; i++) { let k = 0; for (const y of S.bf) { if (y.ctr) { addCtr(y, 1); k++; } if (y.chg) y.chg++; } say1(k ? `Proliferated, growing ${k} creature${k > 1 ? 's' : ''}.` : 'Proliferated, with nothing to grow.'); } break;
+        case 'dblctr': if (e.on === 'each') { for (const y of S.bf) if (y.ctr) y.ctr = Math.min(400, y.ctr * 2); } else if (x && x.ctr) x.ctr = Math.min(400, x.ctr * 2); say1('Doubled counters.'); break;
+        case 'chg': if (x) x.chg++; break;
+        case 'pump': { const p = amt(e.p, x, X); pumpT += p; say1(`Creatures get +${p} power this turn.`); break; }
+        case 'pump1': { const b = best(); if (b) b.tp = (b.tp || 0) + e.p; break; }
+        case 'ds1': { const b = best(); if (b) b.ds1 = turn; break; }
+        case 'monarch': if (!S.mon) { S.mon = true; say1('Became the monarch.'); fire('mon'); } break;
+        case 'combat': if (combats < 3) { combats++; say1('Extra combat.'); } break;
+        case 'extra': S.xt = (S.xt || 0) + 1; break;
+        case 'land': for (let i = 0; i < amt(e.n, x, X); i++) { const c = getLand(e.tap); if (c) say1('Put ' + c.short + ' into play.'); } break;
+        case 'landhand': for (let i = 0; i < amt(e.n, x, X); i++) { const c = getLand(0, 0, 1); if (c) say1('Found ' + c.short + '.'); } break;
+        case 'extraland': landsLeft++; break;
+        case 'tutor': { let bi = -1, bs = -1; for (let i = 0; i < S.lib.length; i++) { const c = S.lib[i]; if (c.land || c.hold || !mt(e.f, { c })) continue; const s = Math.min(c.cmc, units + 2) + (c.tr.length ? 2 : 0) + R(); if (s > bs) { bs = s; bi = i; } } if (bi >= 0) { const c = S.lib.splice(bi, 1)[0]; if (o.seen) o.seen[c.i]++; say1('Searched for ' + c.short + '.'); if (e.bf && c.perm) enter(c); else S.hand.push({ c, t: turn }); } break; }
+        case 'dmg': { const n = Math.min(60, amt(e.n, x, X) * (e.each || 1)); S.dmg += n; if (n) say1(`Dealt ${n} damage.`); break; }
+        case 'life': S.life += amt(e.n); fire('life'); break;
+        case 'bounce': if (x && !x.tok) { const i = S.bf.indexOf(x); if (i >= 0) { S.bf.splice(i, 1); S.hand.push({ c: x.c, t: turn }); say1(x.c.short + ' returned to hand.'); } } break;
+        case 'reanimate': { let b = -1; S.gy.forEach((c, i) => { if (c.cre && (b < 0 || c.cmc > S.gy[b].cmc)) b = i; }); if (b >= 0) { const c = S.gy.splice(b, 1)[0]; say1('Brought back ' + c.short + '.'); enter(c); } break; }
+      } }
+  }
+  function discard() { let w = 0, ws = -99; S.hand.forEach((h, i) => { const s = h.c.land ? (S.lands.length > 5 ? 9 : 1) : h.c.cmc + (h.c.hold ? 2 : 0); if (s > ws) { ws = s; w = i; } }); const h = S.hand.splice(w, 1)[0]; S.gy.push(h.c); }
+  function cond(q, x) { if (!q) return true; if (q.ent) return entered.some((z) => z !== (x && x.ez) && mt(q.ent, z, z.tok)); if (q.mon) return S.mon; if (q.nomon) return !S.mon; if (q.ctl) return cnt(q.ctl) >= q.n; if (q.atk) return x && x.atkT === turn; return true; }
+  let depth = 0, inAtk = false, ta = [];
+  function fire(ev, what, times, src) {
+    if (S.ev > 700 || depth > 8) return;
+    depth++; fire0(ev, what, times, src); depth--;
+  }
+  function fire0(ev, what, times, src) {
+    for (const x of S.bf.slice()) { if (!x.c.tr.length) continue; if (x.n < 1) continue;
+      for (const t of x.c.tr) { if (t.ev !== ev) continue;
+        if (src === x && t.ev === 'enter') continue;
+        if (ev === 'uatk' && x.c.ncmd && !S.bf.some((y) => y.cmd && y.turn < turn)) continue;
+        if (what && t.f && !mt(t.f, what, what.tok)) continue;
+        if (t.f && t.f.odd && R() > .35) continue; if (t.f && t.f.second && castsT !== 2) continue;
+        if (t.once) { if (x['o' + ev] === turn) continue; x['o' + ev] = turn; }
+        if (!cond(t.cond, x)) continue;
+        const k = Math.min(t.once ? 1 : times || 1, ev === 'eatk' ? 3 - (x.ea === turn * 10 + combats ? x.eaN : 0) : 30); if (k <= 0) continue; if (ev === 'eatk') { x.eaN = (x.ea === turn * 10 + combats ? x.eaN : 0) + k; x.ea = turn * 10 + combats; }
+        if (log1) { const a = log1.length; for (let i = 0; i < k; i++) run(t.fx, x); if (log1.length > a) { const same = log1.slice(a); const u = [...new Set(same)]; log1.length = a; for (const s of u) { const q = same.filter((z) => z === s).length; log1.push(`${/^[^:.]+: /.test(s) ? '' : x.c.short + ': '}${s}${q > 1 ? ` (${q} times)` : ''}`); } } } else for (let i = 0; i < k; i++) run(t.fx, x);
+      } }
+  }
+  function enter(c, cmd, X) {
+    const x = { c, n: 1, ctr: 0, chg: 0, turn, cmd }; const ez = { c }; x.ez = ez; entered.push(ez);
+    if (c.ctr0) { S.bf.push(x); const n = amt(c.ctr0, x, X); S.bf.pop(); S.bf.push(x); addCtr(x, n); } else S.bf.push(x);
+    if (c.chg0) x.chg = amt(c.chg0, x, X); if (c.cre) { const a = sumBf('entctr') - (c.entctr || 0); if (a > 0) addCtr(x, a); }
+    if (c.mana && (!c.cre || c.kw.haste) && !(c.tapIf && c.tapIf.always)) addUnits(c.mana.n, c.mana.mask);
+    if (c.xl) landsLeft += c.xl;
+    if (c.att && !c.equip && /Aura/.test(c.tl)) { const b = best(); if (b) { (b.att = b.att || []).push(x); x.on = b; } }
+    if (c.ch) { x.chp = 0; if (c.ch[0]) run(c.ch[0], x); }
+    for (const t of c.tr) if ((t.ev === 'etb' || t.ev === 'main') && cond(t.cond, x)) { const a = log1 ? log1.length : 0; run(t.fx, x, X); if (log1) for (let i = a; i < log1.length; i++) if (!log1[i].includes(': ')) log1[i] = c.short + ': ' + log1[i]; }
+    fire('enter', { c, n: 1 }, 1, x);
+  }
+  // paying
+  const plan = new Int16Array(32);
+  function tryPay(cost, g, commit) {
+    if (units < cost.pips.length + g) return false; plan.set(pool);
+    const ps = cost.pips.length > 1 ? cost.pips.slice().sort((a, b) => avail(a) - avail(b)) : cost.pips;
+    for (const p of ps) { let b = -1, bs = 99; for (let m = 1; m < 32; m++) if (plan[m] > 0 && (m & p)) { const s = pop(m & D.ci || 1) * 10 - Math.min(9, plan[m]); if (s < bs) { bs = s; b = m; } } if (b < 0) return false; plan[b]--; }
+    if (!commit) return true;
+    for (let i = 0; i < g; i++) { let b = -1, bs = 99; for (let m = 0; m < 32; m++) if (plan[m] > 0) { const s = (m ? pop(m & D.ci || 1) * 10 : 0) - Math.min(9, plan[m]); if (s < bs) { bs = s; b = m; } } if (b < 0) return false; plan[b]--; }
+    pool.set(plan); units -= ps.length + g; return true;
+  }
+  const avail = (p) => { let n = 0; for (let m = 1; m < 32; m++) if (m & p) n += pool[m]; return n; };
+  function gen(c, cost, isCmd) { let g = cost.g + (isCmd ? S.tax : 0); for (const l of c.less) if (l.self) g -= amt(l.n, null); for (const x of S.bf) for (const l of x.c.less) if (!l.self && mt(l.f, { c })) g -= l.n; return Math.max(0, g); }
+  function castLoop() {
+    for (let guard = 0; guard < 25; guard++) {
+      if (S.tre > 0 && units > 0) { addUnits(S.tre, 31); S.treU = S.tre; S.tre = 0; }
+      let b = null, bs = 0, where = null, bg = 0, bi = -1, bc = null;
+      const look = (c, i, w, cost) => {
+        if (c.land || c.hold) return; const g = gen(c, cost, w === 'cz'); if (!tryPay(cost, g, false)) return;
+        let s; const X = units - cost.pips.length - g; const all = c.cmc;
+        if (w === 'cz') s = o.style === 'later' ? (turn >= 5 && units >= c.cmc + 2 || S.hand.every((h) => h.c.land || h.c.hold) ? 80 : 12) : 110;
+        else if (cost.x && !c.cre) { if (X < 3) return; s = 20 + X * 4; }
+        else if (c.mana && !c.cre && c.mana.n >= cost.g + cost.pips.length) s = 300;
+        else if (c.roles.has('ramp')) s = turn <= 5 ? 100 - c.cmc : 25 + c.cmc; else s = 40 + Math.min(8, all) * 6;
+        if (!c.perm && c.fx.every((e) => e.k === 'pump' || e.k === 'combat' || e.k === 'ds1' || e.k === 'pump1') && (attackPow() < 8)) return;
+        if (!c.perm && c.fx.length && c.fx.every((e) => e.k === 'reanimate') && !S.gy.some((q) => q.cre)) return;
+        if (!c.cre && c.att && !nCre()) return;  if (c.sac0 && nCre() < 2) return;
+        if (c.leg && w !== 'cz' && S.bf.some((x) => x.c === c)) return;
+        if (s > bs) { bs = s; b = c; where = w; bg = g; bi = i; bc = cost; }
+      };
+      S.hand.forEach((h, i) => look(h.c, i, 'hand', h.c.cost)); S.cz.forEach((c, i) => look(c, i, 'cz', c.cost)); S.gy.forEach((c, i) => { if (c.fb) look(c, i, 'gy', c.fb); });
+      if (!b) { if (S.treU) { const k = Math.min(S.treU, pool[31]); pool[31] -= k; units -= k; S.tre += k; S.treU = 0; } break; }
+      let X = bc.x ? Math.floor((units - bc.pips.length - bg) / bc.x) : 0; tryPay(bc, bg + X * bc.x, true);
+      if (S.treU) { const k = Math.min(S.treU, pool[31]); pool[31] -= k; units -= k; S.tre += k; S.treU = 0; }
+      if (where === 'hand') { const h = S.hand.splice(bi, 1)[0]; if (o.inh) { o.inh[b.i] += turn - h.t; o.cst[b.i]++; } } else if (where === 'cz') { S.cz.splice(bi, 1); S.tax += 0; if (!W.cmdT) W.cmdT = turn; } else S.gy.splice(bi, 1);
+      if (turn <= 3) W.early = 1; W.casts = (W.casts || 0) + 1;
+      say1(`Cast ${b.short}${X ? ` for X = ${X}` : ''}${where === 'gy' ? ' from the graveyard' : ''}.`);
+      castsT++; fire('cast', { c: b, n: 1 }, 1);
+      if (b.perm) enter(b, where === 'cz', X); else { run(b.fx, null, X); if (where !== 'gy') S.gy.push(b); }
+      playLands();
+    }
+  }
+  const attackPow = () => { let p = 0; for (const x of S.bf) if (x.c.cre && (x.turn < turn || hasKw(x, 'haste'))) p += power(x) * x.n; return p; };
+  function tapped(c) { const q = c.tapIf; if (!q) return false; if (q.always) return true; if (q.basics) return S.lands.filter((l) => l.c.basic).length < q.basics; if (q.maxl != null) return S.lands.length > q.maxl; if (q.minl) return S.lands.length < q.minl; if (q.type) return !S.lands.some((l) => l.c.subs.some((s) => BASIC[s] & q.type)); if (q.rev) return !S.hand.some((h) => h.c !== c && h.c.subs.some((s) => BASIC[s] & q.rev)); return false; }
+  function playLands() {
+    while (landsLeft > 0) {
+      let bi = -1, bs = -99; const have = lmask();
+      S.hand.forEach((h, i) => { const c = h.c; let s; if (c.land) { const mk = c.fetch ? D.ci : c.mana ? c.mana.mask & D.ci : 0; const miss = mk & D.ci & ~have; s = pop(miss) * 6 + need2(mk) * .5 + pop(mk); const tp = c.fetch ? c.fetch.tap : tapped(c); const low1 = S.hand.some((q) => !q.c.land && !q.c.hold && q.c.cmc === units + 1); s += tp ? (low1 ? -7 : 5) : 0; if (!mk) s -= 3; } else if (c.back && S.lands.length < 5) s = -20; else return; if (s > bs) { bs = s; bi = i; } });
+      if (bi < 0) return; const c = S.hand.splice(bi, 1)[0].c; landsLeft--;
+      if (!c.land) { S.lands.push({ c: { ...c, land: true, basic: false, mana: c.back, subs: [] } }); if (!c.back.tap) addUnits(1, c.back.mask); say1(`Played ${c.short} as a land.`); landed(); continue; }
+      say1(`Played ${c.short}.`);
+      if (c.fetch) { S.gy.push(c); landed(); const g = getLand(c.fetch.tap, c.fetch.types); if (g) say1(`It found ${g.short}.`); continue; }
+      const tp = tapped(c); S.lands.push({ c }); if (c.mana && !tp) addUnits(c.mana.n, c.mana.mask); landed();
+      for (const t of c.tr) if (t.ev === 'etb') run(t.fx, null);
+    }
+  }
+  function sinks() {
+    for (const x of S.bf.slice()) { if (x.c.equip && x.c.att && !x.on && nCre()) { const g = Math.max(0, x.c.equip.g - (S.mon && /monarch/i.test(x.c.text || '') ? 3 : 0)); if (tryPay(x.c.equip, g, true)) { const b = best(); if (b) { (b.att = b.att || []).push(x); x.on = b; say1(`Equipped ${x.c.short} to ${b.c.short}.`); } } }
+      for (const a of x.c.act) { if (a.tap && x.c.cre && x.turn === turn) continue; if (x.at === turn) continue; if (tryPay(a.cost, a.cost.g, true)) { x.at = turn; say1(`Used ${x.c.short}.`); run(a.fx, x, Math.max(1, units)); if (a.sac) { const i = S.bf.indexOf(x); if (i >= 0) S.bf.splice(i, 1); S.gy.push(x.c); } } } }
+  }
+  // opening hand
+  let size = 7, mull = 0; const minL = o.minL || 2, maxL = o.maxL || 5;
+  for (;;) { S.lib = D.cards.slice(); shuffle(); S.hand = []; for (let i = 0; i < 7; i++) S.hand.push({ c: S.lib.pop(), t: 1 });
+    const L = S.hand.filter((h) => h.c.land).length, cheap = S.hand.filter((h) => !h.c.land && h.c.cmc <= 3 && !h.c.hold).length; const ok = L >= minL && L <= maxL && (L > 2 || cheap >= 2); if (ok || size <= 5) break; mull++; if (mull > 1) size--; }
+  while (S.hand.length > size) { const L = S.hand.filter((h) => h.c.land).length; let w = 0, ws = -9; S.hand.forEach((h, i) => { const s = h.c.land ? (L > 4 ? 20 : -5) : h.c.cmc; if (s > ws) { ws = s; w = i; } }); S.lib.unshift(S.hand.splice(w, 1)[0].c); }
+  if (o.force) { const i = S.lib.findIndex((c) => c.key === o.force); if (i >= 0) { const c = S.lib.splice(i, 1)[0]; S.lib.splice(S.lib.length - (R() * 4 | 0), 0, c); } }
+  if (o.seen) for (const h of S.hand) o.seen[h.c.i]++;
+  const replay = log ? { mull, hand: S.hand.map((h) => h.c.name), turns: [] } : null;
+  let colT = 0, emptyT = 0, floodT = 0, answer = 0;
+  for (turn = 1; turn <= T; turn++) {
+    log1 = log ? [] : null; entered = []; drawsT = 0; castsT = 0; pumpT = 0; combats = 1; attackersN = 0; S.ev = 0; landsLeft = 1 + sumBf('xl'); pool.fill(0); units = 0;
+    for (const l of S.lands) if (l.c.mana) addUnits(l.c.mana.n, l.c.mana.mask);
+    for (const x of S.bf) { if (x.c.mana) addUnits(x.c.mana.n * x.n, x.c.mana.mask); x.tp = 0; }
+    if (S.bf.length > 14) { const seen = {}; S.bf = S.bf.filter((x) => { if (!x.tok || x.att || x.c.tr.length || x.c.anth.length) return true; const k = x.c.name + x.c.p + '/' + x.c.t + '/' + x.ctr + (x.p || ''); if (seen[k]) { seen[k].n = Math.min(200, seen[k].n + x.n); return false; } seen[k] = x; return true; }); }
+    fire('up');
+    for (const x of S.bf.slice()) if (x.c.ch) { x.chp++; if (x.c.ch[x.chp]) { const a = log1 ? log1.length : 0; run(x.c.ch[x.chp], x); if (log1) for (let i = a; i < log1.length; i++) log1[i] = x.c.short + ': ' + log1[i]; } if (x.chp >= x.c.ch.length - 1) { S.bf.splice(S.bf.indexOf(x), 1); S.gy.push(x.c); } }
+    if (S.ev >= 0) { S.extra -= 0; draw(1, true); }
+    playLands(); const total = units + 0; W.mana = W.mana || []; const mAvail = units;
+    fire('main');
+    castLoop(); sinks();
+    // was a card stuck only because of colors?
+    if (turn >= 2 && turn <= 7) { const st = S.hand.some((h) => !h.c.land && !h.c.hold && h.c.cmc <= mAvail && units >= h.c.cmc && !tryPay(h.c.cost, gen(h.c, h.c.cost), false) && !h.c.cost.x) || S.cz.some((c) => c.cmc <= mAvail && units >= c.cmc && !tryPay(c.cost, gen(c, c.cost, true), false)); if (st) colT++; }
+    if (o.why) for (const h of S.hand) if (!h.c.land && !h.c.hold) { const g = gen(h.c, h.c.cost); const need = h.c.cost.pips.length + g; o.why[h.c.i * 3 + (need > mAvail ? 0 : mAvail >= need && !colOK(h.c) ? 1 : 2)]++; }
+    fire('combat');
+    // attack
+    for (let cb = 0; cb < combats; cb++) {
+      const at = S.bf.filter((x) => x.c.cre && !x.c.kw.def && (x.turn < turn || hasKw(x, 'haste')) && !(x.c.mana && power(x) < 3)); attackersN = at.reduce((a, x) => a + x.n, 0); if (!attackersN) break;
+      ta = []; inAtk = true; fire('uatk'); for (const x of at) { x.atkT = turn; fire('eatk', x, x.n); if (cb === 0 || !x.c.tr.some((t) => t.fx.some((e) => e.k === 'combat'))) for (const t of x.c.tr) if (t.ev === 'atk' && cond(t.cond, x)) run(t.fx, x); }
+      inAtk = false; for (const x of ta) { if (!at.includes(x)) { at.push(x); attackersN += x.n; } }
+      let d = 0; const animo = sumBf('animo') * Math.max(0, at.reduce((a, x) => a + (mt({ chosen: 1 }, x) ? x.n : 0), 0) - 1);
+      for (const x of at) d += (power(x) + pumpT + (x.tp || 0) + (animo && mt({ chosen: 1 }, x) ? animo : 0)) * x.n * (hasKw(x, 'ds') || x.ds1 === turn ? 2 : 1);
+      d = Math.min(d, 2000); S.dmg += d; if (d) say1(`Attacked with ${attackersN} creature${attackersN > 1 ? 's' : ''} for ${d}.`);
+    }
+    playLands(); castLoop();
+    if (S.mon) { draw(1); } fire('end');
+    while (S.hand.length > 7 && !S.bf.some((x) => /no maximum hand size/i.test(x.c.text || '')) && turn < T) { const a = S.hand.length; discard(); if (S.hand.length >= a) break; }
+    // opponents
+    const holdPay = (r) => S.hand.some((h) => h.c.roles.has(r) && h.c.hold && h.c.cmc <= mAvail);
+    if (turn <= 8 && !answer && turn >= 6 && (holdPay('counter') || S.hand.some((h) => h.c.hold && h.c.roles.has('removal') && h.c.cmc <= 3 && h.c.cmc <= mAvail) && R() < .5)) answer = 1;
+    if (o.mode === 'wipe' && turn === 5) { for (const x of S.bf) if (x.c.cre && x.cmd) { S.cz.push(x.c); S.tax += 2; } S.bf = S.bf.filter((x) => { if (x.c.cre && !x.tok && !x.cmd) S.gy.push(x.c); if (x.on) x.on = null; return !x.c.cre; }); }
+    if (o.mode === 'kill' && S.kills < 2) { const x = S.bf.find((y) => y.cmd); if (x) { S.kills++; S.bf.splice(S.bf.indexOf(x), 1); for (const y of S.bf) if (y.on === x) y.on = null; S.cz.push(x.c); S.tax += 2; } }
+    if (o.mode === 'aggro' && turn >= 2) { let a = Math.min(8, turn); if (holdPay('wipe') && turn >= 4) { a = 0; const i = S.hand.findIndex((h) => h.c.roles.has('wipe') && h.c.hold); S.hand.splice(i, 1); S.aw = turn; } else { let k = S.hand.findIndex((h) => h.c.roles.has('removal') && h.c.hold && h.c.cmc <= 3); if (k >= 0) { S.hand.splice(k, 1); S.ak = (S.ak || 0) + 1; } } if (S.aw) a = Math.min(a, turn - S.aw); a = Math.max(0, a - (S.ak || 0) - nCre() * .6); S.life -= a * 3; }
+    // record
+    const nonl = S.hand.filter((h) => !h.c.land).length; if (turn >= 5 && turn <= 8 && nonl === 0) emptyT++; if (turn >= 5 && turn <= 8 && units >= 3 && nonl === 0 && S.hand.length >= 1) floodT++;
+    if (o.rec) { let ctr = 0, pw = 0, cr = 0; for (const x of S.bf) { ctr += x.ctr * x.n; if (x.c.cre) { pw += power(x) * x.n; cr += x.n; } } o.rec(turn, ctr, cr, pw, mAvail, S.extra, S.dmg, S.lands.length); }
+    if (turn === 5) W.l5 = S.lands.length; if (turn === 6) W.l6 = S.lands.length; if (turn === 8) { W.d8 = S.dmg; W.p8 = pw0(); W.life8 = S.life; W.ld8 = S.lands.length + S.hand.filter((h) => h.c.land).length; }
+    if (!W.k40 && S.dmg >= 40) W.k40 = turn; if (!W.k120 && S.dmg >= 120) W.k120 = turn;
+    if (replay) replay.turns.push({ log: log1, hand: S.hand.map((h) => h.c.name), board: S.bf.filter((x) => x.c.cre).map((x) => ({ n: x.c.short, full: x.c.name, k: x.n, p: power(x), c: x.ctr, cmd: !!x.cmd })), other: S.bf.filter((x) => !x.c.cre).map((x) => x.c.name), lands: S.lands.length, mana: mAvail, dmg: S.dmg, mon: S.mon });
+  }
+  function pw0() { let p = 0; for (const x of S.bf) if (x.c.cre) p += power(x) * x.n; return p; }
+  function colOK(c) { const save = units; for (const p of c.cost.pips) { let ok = false; for (const l of S.lands) if (l.c.mana && l.c.mana.mask & p) { ok = true; break; } if (!ok) for (const x of S.bf) if (x.c.mana && x.c.mana.mask & p) { ok = true; break; } if (!ok) return false; } return save >= 0; }
+  if (o.inh) for (const h of S.hand) o.inh[h.c.i] += T - h.t;
+  let why = null; if (W.l5 <= 3) why = 'few'; else if (colT >= 2) why = 'color'; else if (floodT >= 2) why = 'many'; else if (!W.early) why = 'slow'; else if (emptyT >= 2) why = 'empty';
+  return { why, cmdT: W.cmdT || 0, k40: W.k40 || 0, k120: W.k120 || 0, d8: W.d8 || 0, p8: W.p8 || 0, l6: W.l6, life8: W.life8, mull, extra: S.extra, dmg: S.dmg, answer: answer || (W.k120 && W.k120 <= 8) ? 1 : 0, replay };
+}
+/* ---------- many games ---------- */
+const CAP = (d) => Math.min(d, 240);
+function test(D, o, n, seed0, tick) {
+  const T = 10, K = D.uniq.length, a = { n, T, curve: { ctr: Array(T).fill(0), cre: Array(T).fill(0), pow: Array(T).fill(0), mana: Array(T).fill(0), cards: Array(T).fill(0), dmg: Array(T).fill(0) }, why: { few: 0, color: 0, many: 0, slow: 0, empty: 0 }, chosen: D.chosen };
+  const inh = new Float64Array(K), seen = new Float64Array(K), cst = new Float64Array(K), why = new Float64Array(K * 3), C = a.curve;
+  const rec = (t, c, r, p, m, e, d) => { const i = t - 1; C.ctr[i] += c; C.cre[i] += r; C.pow[i] += Math.min(p, 400); C.mana[i] += m; C.cards[i] += e; C.dmg[i] += CAP(d); };
+  const M = {}, push = (k, v) => { const q = M[k] || (M[k] = { n: 0, s: 0, q: 0 }); q.n++; q.s += v; q.q += v * v; }; const ds = [];
+  for (let i = 0; i < n; i++) {
+    const r = play(D, { ...o, rec, inh, seen, cst, why }, seed0 + i * 7919); if (r.why) a.why[r.why]++;
+    push('cmd', r.cmdT || 11); push('stall', r.why === 'few' || r.why === 'color' ? 1 : 0); push('bad', r.why ? 1 : 0); push('k40', r.k40 || 11); push('k120', r.k120 || 11); push('dmg', CAP(r.d8)); push('lands', r.l6); push('cards', r.extra); push('color', r.why === 'color' ? 1 : 0); push('answer', r.answer); push('mull', r.mull ? 1 : 0); push('pow', Math.min(r.p8, 400));
+    ds.push([CAP(r.d8) + Math.min(r.dmg, 2000) / 1e4, seed0 + i * 7919]); if (tick && i % 100 === 99) tick(i / n);
+  }
+  for (const k in C) C[k] = C[k].map((v) => v / n);
+  a.m = {}; for (const k in M) { const q = M[k], mean = q.s / q.n; a.m[k] = { v: mean, se: Math.sqrt(Math.max(0, q.q / q.n - mean * mean) / q.n) }; }
+  ds.sort((x, y) => x[0] - y[0]); a.seeds = { bad: ds[n * .08 | 0][1], typical: ds[n * .5 | 0][1], good: ds[n * .92 | 0][1] };
+  const ix = new Map(); D.uniq.forEach((c) => ix.set(c.i, c));
+  a.cards = D.uniq.filter((c) => !c.land && seen[c.i] > n * .005).map((c) => ({ name: c.name, stuck: inh[c.i] / seen[c.i], cast: cst[c.i] / seen[c.i], hold: c.hold, why: ['cost', 'color', 'other'][[0, 1, 2].reduce((b, k) => why[c.i * 3 + k] > why[c.i * 3 + b] ? k : b, 0)] }));
+  return a;
+}
+function stress(D, o, n, seed0, tick) {
+  const avg = (mode, get) => { let s = 0; for (let i = 0; i < n; i++) s += get(play(D, { ...o, mode, turns: 8 }, seed0 + i * 104729)); if (tick) tick(); return s / n; };
+  return { wipe: avg('wipe', (r) => Math.min(r.p8, 200)), kill: avg('kill', (r) => CAP(r.d8)), aggro: avg('aggro', (r) => Math.max(0, Math.min(40, r.life8))) };
+}
+return { compile, prep, play, test, stress, parseCost, CI };
+})();
+
+</script>
+<script>
+'use strict';
+const PRE=[{"n":"Abzan Armor","y":2025,"c":"Felothar the Steadfast","m":[3.987,0.138,10.905,22.387,0.77,13.143,5.63,15.175,11.463,0.463,5.24,9.893,0.263],"r":[38,9,4,7,2]},{"n":"Adaptive Enchantment","y":2018,"c":"Estrid, the Masked","m":[5.145,0.26,10.705,32.998,6.055,15.195,10.205,22.655,3.291,0.297,5.287,9.248,0.345],"r":[39,2,11,5,3]},{"n":"Ahoy Mateys","y":2023,"c":"Admiral Brass, Unsinkable","m":[4.835,0.172,10.325,56.83,11.232,20.828,14.74,34.285,4.654,0.37,5.17,8.135,0.315],"r":[37,15,12,9,3]},{"n":"Angels They're Just Like Us, but Cooler and with Wings","y":2023,"c":"Bruna, the Fading Light","m":[6.817,0.117,10.175,60.865,3.72,30.43,19.31,47.785,12.153,0.412,5.298,7.997,0.247],"r":[39,7,7,5,3]},{"n":"Animated Army","y":2024,"c":"Bello, Bard of the Brambles","m":[3.047,0.077,10.67,44.532,3.143,18.945,10.93,16.985,4.476,0.215,5.838,8.615,0.223],"r":[38,22,6,8,2]},{"n":"Arcane Maelstrom","y":2020,"c":"Kalamax, the Stormsire","m":[4.295,0.15,10.81,39.115,4.435,16.828,9.875,15.535,3.763,0.185,5.835,8.8,0.318],"r":[38,10,13,7,2]},{"n":"Arcane Wizardry","y":2017,"c":"Inalla, Archmage Ritualist","m":[5.072,0.23,10.995,32.495,4.455,13.7,8.9,17.07,5.902,0.568,5.23,9.13,0.323],"r":[38,6,10,15,4]},{"n":"Arm for Battle","y":2020,"c":"Wyleth, Soul of Steel","m":[3.538,0.092,10.89,37.167,14.44,13.995,9.685,16.29,11.044,0.72,5.843,8.828,0.152],"r":[40,3,5,12,3]},{"n":"Aura of Courage","y":2021,"c":"Galea, Kindler of Hope","m":[4.565,0.263,10.93,36.553,5.452,13.807,8.41,16.34,2.647,0.383,5.313,8.902,0.378],"r":[38,6,12,11,2]},{"n":"Avengers Assemble","y":2026,"c":"Captain America, Team Leader","m":[3.36,0.117,10.277,61.737,9.74,23.405,12.63,23.175,6.68,0.56,5.237,7.713,0.172],"r":[38,9,11,7,4]},{"n":"Bedecked Brokers","y":2022,"c":"Perrie, the Pulverizer","m":[4.535,0.203,10.793,41.712,4.897,16.137,8.18,24.975,9.543,0.472,5.365,8.637,0.307],"r":[38,9,8,10,3]},{"n":"Blame Game","y":2024,"c":"Nelly Borca, Impulsive Accuser","m":[4.152,0.193,10.693,43.013,10.137,20.315,11.645,22.015,3.659,0.372,5.55,8.592,0.258],"r":[37,9,4,7,3]},{"n":"Blast from the Past","y":2023,"c":"The Fourth Doctor + Sarah Jane Smith","m":[2.37,0.138,10.242,59.742,3.9,25.065,11.57,21.45,6.666,0.375,5.185,7.995,0.17],"r":[36,10,5,7,3]},{"n":"Blight Curse","y":2026,"c":"Auntie Ool, Cursewretch","m":[4.18,0.145,10.883,41.182,7.713,16.715,10.535,20.28,5.07,0.477,5.563,8.592,0.207],"r":[39,8,13,8,3]},{"n":"Blood Rites","y":2023,"c":"Clavileño, First of the Blessed","m":[3.15,0.08,8.685,115.19,12.008,50.992,21.84,53.95,19.769,0.62,5.652,6.598,0.145],"r":[37,7,5,8,1]},{"n":"Breed Lethality","y":2016,"c":"Atraxa, Praetors' Voice","m":[4.93,0.198,10.332,53.585,2.29,26.775,10.45,32.04,4.618,0.438,5.303,8.402,0.295],"r":[39,7,6,5,6]},{"n":"Breed Lethality","y":2018,"c":"Atraxa, Praetors' Voice","m":[4.93,0.198,10.332,53.585,2.29,26.775,10.45,32.04,4.618,0.438,5.303,8.402,0.295],"r":[39,7,6,5,6]},{"n":"Buckle Up","y":2022,"c":"Kotori, Pilot Prodigy","m":[3.042,0.102,10.918,35.038,6.298,15.467,7.6,16.785,1.847,0.44,5.343,9.088,0.198],"r":[37,9,10,7,0]},{"n":"Built from Scratch","y":2014,"c":"Daretti, Scrap Savant","m":[3.535,0.033,10.918,33.403,17.902,17.983,12.98,17.6,7.744,0,6.067,9.037,0.1],"r":[41,11,3,9,4]},{"n":"Built from Scratch","y":2018,"c":"Daretti, Scrap Savant","m":[3.535,0.033,10.918,33.403,17.902,17.983,12.98,17.6,7.744,0,6.067,9.037,0.1],"r":[41,11,3,9,4]},{"n":"Cabaretti Cacophony","y":2022,"c":"Kitt Kanto, Mayhem Diva","m":[4.173,0.125,10.387,52.307,9.523,23.78,12.42,34.385,10.96,0.28,5.775,8.248,0.235],"r":[38,11,11,8,2]},{"n":"Call for Backup","y":2023,"c":"Bright-Palm, Soul Awakener","m":[4.793,0.158,10.19,61.763,0.26,31.813,10.82,32.13,7.178,0.613,5.553,8.152,0.313],"r":[38,10,3,9,1]},{"n":"Call the Spirits","y":2015,"c":"Daxos the Returned","m":[3.107,0.142,10.89,37.773,1.835,15.49,8.685,17.255,5.865,0.637,5.482,8.895,0.19],"r":[39,6,5,14,2]},{"n":"Calling All Angels","y":2026,"c":"Giada, Font of Hope","m":[2.007,0.12,10.295,63.913,6.668,27.76,12.885,33.23,19.131,0.677,5.322,7.76,0.182],"r":[38,7,6,9,3]},{"n":"Cavalry Charge","y":2023,"c":"Sidar Jabari of Zhalfir","m":[4.345,0.165,9.553,81.017,14.38,40.56,16.46,39.55,6.689,0.502,5.565,7.585,0.315],"r":[39,8,13,8,2]},{"n":"Chaos Incarnate","y":2022,"c":"Kardur, Doomscourge","m":[3.735,0.083,10.988,37.315,2.833,14.242,9.085,13.97,7.182,0.53,5.61,8.838,0.273],"r":[40,10,7,9,5]},{"n":"Corrupting Influence","y":2023,"c":"Ixhel, Scion of Atraxa","m":[4.015,0.142,10.93,35.377,1.512,13.977,7.135,19.665,9.305,0.443,5.415,9.127,0.233],"r":[38,11,4,6,4]},{"n":"Counter Blitz","y":2025,"c":"Tidus, Yuna's Guardian","m":[3.792,0.182,9.455,87.097,9.545,39.722,15.235,44.17,8.106,0.65,5.652,7.395,0.235],"r":[37,8,5,10,3]},{"n":"Counter Intelligence","y":2025,"c":"Inspirit, Flagship Vessel","m":[3.66,0.14,10.45,45.72,3.938,13.193,5.57,33.745,3.169,0.19,5.433,8.845,0.287],"r":[40,4,9,4,2]},{"n":"Counterpunch","y":2011,"c":"Ghave, Guru of Spores","m":[4.947,0.198,10.912,45.1,0.66,17.505,10.66,25.475,5.258,0.57,5.56,8.297,0.29],"r":[39,7,2,14,2]},{"n":"Coven Counters","y":2021,"c":"Leinore, Autumn Sovereign","m":[3.815,0.11,10.13,60.917,8.488,26.172,9.285,30.43,7.524,0.333,5.612,7.92,0.182],"r":[37,9,3,4,3]},{"n":"Creative Energy","y":2024,"c":"Satya, Aetherflux Genius","m":[3.81,0.128,9.607,84.555,9.535,35.245,19.915,44.345,11.982,0.405,5.63,7.617,0.203],"r":[38,15,9,4,5]},{"n":"Dance of the Elements","y":2026,"c":"Ashling, the Limitless","m":[3.257,0.06,10.613,46.428,3.208,23.802,12.36,18.43,6.12,0.36,5.702,8.457,0.193],"r":[40,11,9,9,4]},{"n":"Deadly Disguise","y":2024,"c":"Kaust, Eyes of the Glade","m":[2.563,0.11,10.807,45.155,32.765,22.12,13.1,20.725,9.444,0.235,6.168,8.3,0.117],"r":[37,5,9,7,3]},{"n":"Death Toll","y":2024,"c":"Winter, Cynical Opportunist","m":[3.785,0.11,10.797,37.563,4.26,19.997,11.255,19.35,8.514,0.27,5.79,8.895,0.19],"r":[38,12,9,8,3]},{"n":"Deep Clue Sea","y":2024,"c":"Morska, Undersea Sleuth","m":[3.643,0.212,10.625,44.945,7.883,21.36,11.325,18.485,3.764,0.278,5.183,8.51,0.338],"r":[37,8,8,4,2]},{"n":"Desert Bloom","y":2024,"c":"Yuma, Proud Protector","m":[6.455,0.12,10.675,39.845,9.822,22.177,15.39,24.18,11.976,0.605,6.33,8.797,0.198],"r":[40,8,11,9,3]},{"n":"Devour for Power","y":2018,"c":"The Mimeoplasm","m":[5.36,0.22,10.925,27.438,1.39,13.845,7.6,20.34,2.22,0.163,5.567,9.553,0.417],"r":[40,6,4,6,1]},{"n":"Devour for Power","y":2011,"c":"The Mimeoplasm","m":[5.36,0.22,10.925,27.438,1.39,13.845,7.6,20.34,2.22,0.163,5.567,9.553,0.417],"r":[40,6,4,6,1]},{"n":"Divine Convocation","y":2023,"c":"Kasla, the Broken Halo","m":[6.272,0.165,10.428,51.39,9.51,22.44,11.78,37.1,6.354,0.563,5.39,8.168,0.237],"r":[39,7,8,13,3]},{"n":"Doom Prevails","y":2026,"c":"Doctor Doom, King of Latveria","m":[4.005,0.11,10.555,50.435,9.75,22.43,11.625,28.27,6.155,0.415,5.188,8.258,0.21],"r":[37,10,8,9,3]},{"n":"Draconic Destruction","y":2022,"c":"Atarka, World Render","m":[6.33,0.075,10.415,55.22,3.022,21.095,12.39,30.305,9.267,0.557,5.74,8.005,0.195],"r":[40,11,7,17,6]},{"n":"Draconic Dissent","y":2022,"c":"Firkraag, Cunning Instigator","m":[4.6,0.107,9.877,69.127,15.793,31.17,17.17,34.51,3.095,0.037,5.878,7.567,0.215],"r":[38,14,1,5,5]},{"n":"Draconic Domination","y":2017,"c":"The Ur-Dragon","m":[9.252,0.142,10.42,40.013,7.415,22.488,14.04,33.535,3.311,0.028,5.8,8.857,0.253],"r":[37,8,7,9,5]},{"n":"Draconic Rage","y":2021,"c":"Vrondiss, Rage of Ancients","m":[4.492,0.11,10.58,53.377,3.103,20.512,11.295,25.02,8.024,0.335,5.665,8.08,0.22],"r":[39,9,8,9,4]},{"n":"Dungeons of Death","y":2021,"c":"Sefris of the Hidden Ways","m":[3.535,0.115,10.97,31.742,3.833,13.902,7.88,15.81,3.968,0.245,5.577,9.295,0.242],"r":[39,9,10,13,2]},{"n":"Eldrazi Incursion","y":2024,"c":"Ulalek, Fused Atrocity","m":[1,0.155,10.063,69.42,7.14,36.222,15.98,45.89,10.773,0.273,5.405,7.85,0.217],"r":[38,10,10,9,3]},{"n":"Eldrazi Unbound","y":2023,"c":"Zhulodok, Void Gorger","m":[4.657,0.1,10.438,58.88,2.447,22.727,14.695,28.25,7.724,0.383,5.433,7.747,0.253],"r":[38,13,4,12,5]},{"n":"Elven Council","y":2023,"c":"Galadriel, Elven-Queen","m":[3.618,0.07,10.652,50.785,9.762,21.938,12.215,21.71,9.715,0.42,6.18,8.11,0.15],"r":[38,13,14,7,2]},{"n":"Elven Empire","y":2021,"c":"Lathril, Blade of the Elves","m":[3.92,0.1,9.265,90.972,3.208,50.422,16.35,31.26,19.328,0.45,5.643,7.457,0.245],"r":[37,13,9,7,1]},{"n":"Endless Punishment","y":2024,"c":"Valgavoth, Harrower of Souls","m":[3.737,0.147,10.773,53.133,1.35,17.23,10.315,30.9,1.242,0.405,5.28,7.855,0.24],"r":[38,9,4,8,2]},{"n":"Enduring Enchantments","y":2023,"c":"Anikthea, Hand of Erebos","m":[4.688,0.135,10.51,47.245,10.838,24.895,13.56,25.23,5.203,0.35,6,8.377,0.22],"r":[37,9,11,8,1]},{"n":"Enhanced Evolution","y":2020,"c":"Otrimi, the Ever-Playful","m":[6.065,0.163,10.717,48.222,4.147,21.427,13.43,30.615,9.822,0.39,5.59,8.238,0.253],"r":[37,7,7,11,4]},{"n":"Entropic Uprising","y":2016,"c":"Yidris, Maelstrom Wielder","m":[4.827,0.237,10.995,30.878,3.132,11.92,8.615,12.785,7.578,0.212,6.018,9.385,0.323],"r":[39,8,8,5,5]},{"n":"Eternal Bargain","y":2013,"c":"Oloro, Ageless Ascetic","m":[6.567,0.205,10.643,40.6,13.095,17.323,11.34,17.435,12.671,0.445,5.435,8.707,0.292],"r":[41,3,7,5,3]},{"n":"Eternal Might","y":2025,"c":"Temmet, Naktamun's Will","m":[5.178,0.193,10.398,56.608,8.932,27.28,13.04,37.645,3.209,0.318,5.402,8.072,0.445],"r":[39,8,5,6,1]},{"n":"Evasive Maneuvers","y":2013,"c":"Derevi, Empyrial Tactician","m":[3.973,0.205,10.838,34.333,1.583,14.535,7.1,19.325,1.957,0.357,5.29,9.29,0.295],"r":[38,7,3,13,2]},{"n":"Evasive Maneuvers","y":2017,"c":"Derevi, Empyrial Tactician","m":[3.973,0.205,10.838,34.333,1.583,14.535,7.1,19.325,1.957,0.357,5.29,9.29,0.295],"r":[38,7,3,13,2]},{"n":"Exit from Exile","y":2022,"c":"Faldorn, Dread Wolf Herald","m":[3.13,0.065,9.857,74.945,3.603,31.345,16.63,23.9,12.245,0.367,6.35,7.34,0.122],"r":[39,10,7,8,1]},{"n":"Explorers of the Deep","y":2023,"c":"Hakbal of the Surging Soul","m":[4.298,0.2,9.787,72.142,23.46,40.825,15.28,31.225,6.767,0.552,6.34,7.71,0.223],"r":[36,5,10,8,1]},{"n":"Exquisite Invention","y":2018,"c":"Saheeli, the Gifted","m":[3.893,0.138,10.447,48.638,4.445,27.765,15.52,30.09,9.462,0.015,5.24,8.33,0.295],"r":[38,12,8,3,3]},{"n":"Faceless Menace","y":2019,"c":"Kadena, Slinking Sorcerer","m":[4.58,0.177,10.94,37.502,6.285,16.665,10.335,20.04,2.245,0.285,6.07,8.835,0.237],"r":[40,6,8,9,2]},{"n":"Fae Dominion","y":2023,"c":"Tegwyll, Duke of Splendor","m":[3.045,0.107,10.572,53.502,4.89,22.473,10.605,26.55,7.075,0.468,5.45,8.047,0.193],"r":[39,9,11,8,4]},{"n":"Family Matters","y":2024,"c":"Zinnia, Valley's Voice","m":[3.255,0.135,10.438,54.145,8.352,20.328,9.42,29.415,14.457,0.31,5.405,8.225,0.22],"r":[38,10,8,9,5]},{"n":"Federation Fleet","y":2026,"c":"Jean-Luc Picard, Luminary","m":[4.308,0.14,10.645,40.915,13.838,19.438,8.67,20.6,6.759,0.632,5.42,8.742,0.203],"r":[38,11,14,11,2]},{"n":"Feline Ferocity","y":2017,"c":"Arahbo, Roar of the World","m":[5.67,0.152,10.713,42.538,1.985,17.052,11.19,23.345,2.439,0.253,5.412,8.707,0.278],"r":[37,7,6,9,1]},{"n":"First Flight","y":2022,"c":"Isperia, Supreme Judge","m":[5.715,0.092,10.75,41.41,6.49,18.52,12.095,23.005,6.558,0.72,5.75,8.64,0.228],"r":[39,9,9,11,2]},{"n":"Food and Fellowship","y":2023,"c":"Frodo, Adventurous Hobbit + Sam, Loyal Attendant","m":[2.755,0.15,10.8,36.7,11.625,19.885,8.265,15.76,20.214,0.578,5.96,8.9,0.163],"r":[38,11,8,8,5]},{"n":"Forces of the Imperium","y":2022,"c":"Inquisitor Greyfax","m":[4.065,0.14,10.252,60.08,3.987,25.215,12.06,29.08,6.216,0.43,5.2,7.813,0.297],"r":[37,8,6,10,4]},{"n":"Forged in Stone","y":2014,"c":"Nahiri, the Lithomancer","m":[5.11,0.085,10.563,43.907,1.508,21.642,13.15,31.415,8.588,0.233,5.33,8.66,0.205],"r":[39,3,5,7,3]},{"n":"From Cute to Brute","y":2023,"c":"Esika, God of the Tree","m":[3.862,0.203,10.818,34.583,4.6,19.188,9.045,17.08,6.843,0.307,5.418,9.045,0.3],"r":[35,7,9,7,3]},{"n":"Goblin Storm","y":2026,"c":"Zada, Hedron Grinder","m":[4.058,0.107,9.925,76.748,5.34,29.168,9.465,55.795,13.485,0.465,5.24,7.433,0.19],"r":[36,4,10,10,1]},{"n":"Grand Larceny","y":2024,"c":"Gonti, Canny Acquisitor","m":[4.543,0.142,10.828,45.995,4.332,18.925,10.25,23.645,3.92,0.343,5.59,8.297,0.203],"r":[38,10,4,9,2]},{"n":"Grave Danger","y":2022,"c":"Gisa and Geralf","m":[3.803,0.1,10.365,60.862,2.43,23.352,11.775,36.945,3.396,0.505,5.395,7.84,0.185],"r":[39,8,4,8,2]},{"n":"Graveyard Overdrive","y":2024,"c":"Disa the Restless","m":[4.96,0.122,10.88,42.053,2.853,18.168,11.895,23.46,6.922,0.315,5.795,8.505,0.253],"r":[39,12,6,9,3]},{"n":"Growing Threat","y":2023,"c":"Brimaz, Blight of Oreskos","m":[3.675,0.072,10.72,45.983,2.652,22.328,13.17,21.935,3.507,0.525,5.492,8.402,0.21],"r":[38,14,7,12,1]},{"n":"Guided by Nature","y":2014,"c":"Freyalise, Llanowar's Fury","m":[4.61,0.087,10.082,63.208,4.49,32.645,15.5,45.315,11.567,0.077,5.612,7.94,0.22],"r":[37,10,8,6,4]},{"n":"Guided by Nature","y":2017,"c":"Freyalise, Llanowar's Fury","m":[4.61,0.087,10.082,63.208,4.49,32.645,15.5,45.315,11.567,0.077,5.612,7.94,0.22],"r":[37,10,8,6,4]},{"n":"Hail, Caesar","y":2024,"c":"Caesar, Legion's Emperor","m":[4.402,0.21,9.455,87.22,6.372,36.04,15.795,39.665,20.465,0.367,5.133,7.197,0.29],"r":[36,8,6,7,7]},{"n":"Hatsune Miku","y":2026,"c":"Trostani, Selesnya's Voice","m":[4.71,0.18,10.197,57.102,2.672,33.875,9.48,32.67,8.652,0.578,5.53,8.51,0.263],"r":[34,12,4,7,1]},{"n":"Heads I Win, Tails You Lose","y":2021,"c":"Okaun, Eye of Chaos + Zndrsplt, Eye of Wisdom","m":[4.745,0.138,10.96,30.64,6.705,10.275,5.74,16.39,1.944,0.492,5.327,9.395,0.172],"r":[37,6,9,11,2]},{"n":"Heavenly Inferno","y":2017,"c":"Kaalia of the Vast","m":[4.473,0.268,10.992,31.422,0.335,13.117,8.135,17.41,10.303,0.49,5.185,9.252,0.453],"r":[38,5,1,10,6]},{"n":"Heavenly Inferno","y":2011,"c":"Kaalia of the Vast","m":[4.473,0.268,10.992,31.422,0.335,13.117,8.135,17.41,10.303,0.49,5.185,9.252,0.453],"r":[38,5,1,10,6]},{"n":"Invent Superiority","y":2016,"c":"Breya, Etherium Shaper","m":[5.548,0.273,10.213,62.96,3.655,23.817,13.86,46.935,11.012,0.318,5.313,7.935,0.375],"r":[37,6,5,6,4]},{"n":"Jeskai Striker","y":2025,"c":"Shiko and Narset, Unified","m":[3.938,0.158,10.76,44.718,7.6,17.343,9.45,18.725,9.186,0.735,5.433,8.57,0.198],"r":[37,9,13,9,3]},{"n":"Jump Scare!","y":2024,"c":"Zimone, Mystery Unraveler","m":[3.603,0.068,10.637,47.93,3.52,22.265,11.98,22.955,5.017,0.338,6.155,8.357,0.17],"r":[38,11,8,6,2]},{"n":"Keen Engineering","y":2026,"c":"Sai, Master Thopterist","m":[2.962,0.095,9.915,65.082,10.543,35.49,13.08,20.76,13.228,0.635,5.43,8.023,0.163],"r":[40,10,12,7,3]},{"n":"Klingon Fury","y":2026,"c":"Worf, Defiant Commander","m":[4.997,0.107,9.365,92.31,12.232,29.98,15.34,67.97,10.748,0.655,5.527,7.372,0.177],"r":[38,9,5,9,3]},{"n":"Land's Wrath","y":2020,"c":"Obuun, Mul Daya Ancestor","m":[4.732,0.195,10.563,47.36,2.232,21.89,11.64,17.46,2.495,0.242,6.747,8.415,0.343],"r":[37,12,8,8,2]},{"n":"Landing Party","y":2026,"c":"Commander Spock","m":[5.122,0.09,10.68,38.797,13.607,22.195,12.18,26.025,8.107,0.438,6.577,8.803,0.193],"r":[40,8,11,4,3]},{"n":"Legends' Legacy","y":2022,"c":"Dihada, Binder of Wills","m":[4.317,0.152,10.2,51.285,6.357,32.485,14.89,27.24,6.089,0.49,5.445,8.502,0.302],"r":[39,7,9,5,3]},{"n":"Limit Break","y":2025,"c":"Cloud, Ex-SOLDIER","m":[5.215,0.117,10.01,64.205,40.297,25.527,14.21,42,5.468,0.4,5.782,7.918,0.155],"r":[37,8,10,4,3]},{"n":"Living Energy","y":2025,"c":"Saheeli, Radiant Creator","m":[3.893,0.1,10.11,63.34,21.177,28.573,13.515,31.745,6.257,0.565,5.607,8.015,0.205],"r":[38,14,9,7,5]},{"n":"Lorehold Legacies","y":2021,"c":"Osgir, the Reconstructor","m":[4.035,0.138,10.43,56.435,5.673,22.915,11.655,24.685,6.54,0.28,5.505,8.085,0.242],"r":[38,10,6,10,4]},{"n":"Lorehold Spirit","y":2026,"c":"Quintorius, History Chaser","m":[3.7,0.05,10.025,62.237,22.71,31.08,18.28,39.12,7.515,0.443,5.782,7.947,0.15],"r":[37,8,9,6,2]},{"n":"Maestros Massacre","y":2022,"c":"Anhelo, the Painter","m":[3.49,0.17,10.988,25.545,1.938,10.765,5.935,14.595,6.733,0.335,5.367,9.822,0.233],"r":[37,10,10,9,4]},{"n":"Mardu Surge","y":2025,"c":"Zurgo Stormrender","m":[3.63,0.195,9.78,78.422,4.298,30.1,13.955,34.785,12.359,0.51,5.287,7.45,0.335],"r":[37,8,4,6,1]},{"n":"Masters of Evil","y":2023,"c":"Davros, Dalek Creator","m":[4.253,0.098,9.91,70.772,17.28,34.443,18.14,39.65,4.578,0.24,5.59,7.52,0.338],"r":[37,10,6,5,1]},{"n":"Merciless Rage","y":2019,"c":"Anje Falkenrath","m":[3.43,0.11,10.99,28.957,3.79,12.645,6.21,16.95,1.415,0.253,5.575,9.47,0.185],"r":[40,4,4,14,2]},{"n":"Mind Flayarrrs","y":2022,"c":"Captain N'ghathrod","m":[4.567,0.17,10.8,41.542,4.325,16.543,8.715,27.335,1.169,0.263,5.18,8.67,0.275],"r":[38,8,8,7,2]},{"n":"Mind Seize","y":2013,"c":"Jeleva, Nephalia's Scourge","m":[4.508,0.188,11,17.71,3.35,7.963,4.565,9.995,10.269,0.453,5.555,10.373,0.295],"r":[40,3,11,7,6]},{"n":"Miracle Worker","y":2024,"c":"Aminatou, Veil Piercer","m":[4.195,0.165,10.975,27.955,3.455,13.68,7.775,14.275,2.243,0.328,5.497,9.523,0.253],"r":[37,9,10,8,1]},{"n":"Mirror Mastery","y":2011,"c":"Riku of Two Reflections","m":[4.69,0.107,10.425,45.51,1.965,27.665,16.41,18.06,7.756,0.275,6.07,8.598,0.297],"r":[41,9,5,6,4]},{"n":"Mishra's Burnished Banner","y":2022,"c":"Mishra, Eminent One","m":[4.707,0.138,10.723,39.407,3.942,18.742,11.97,17.53,5.114,0.42,5.372,8.99,0.28],"r":[37,14,9,6,3]},{"n":"Most Wanted","y":2024,"c":"Olivia, Opulent Outlaw","m":[4.152,0.18,10.787,48.718,6.357,18.59,10.27,26.265,5.92,0.372,5.237,8.205,0.258],"r":[37,12,9,5,1]},{"n":"Multiverse Reforged","y":2026,"c":"Jace, Multiverse Architect","m":[4.395,0.117,10.435,43.205,26.843,27.872,23.035,20.645,15.161,0.598,5.745,8.607,0.168],"r":[39,13,13,4,6]},{"n":"Mutant Menace","y":2024,"c":"The Wise Mothman","m":[4.103,0.135,10.598,43.998,3.882,20.7,9.79,18.105,2.517,0.155,5.635,8.682,0.258],"r":[39,9,6,5,1]},{"n":"Mystic Intellect","y":2019,"c":"Sevinne, the Chronoclasm","m":[4.855,0.142,10.985,22.922,7.317,10.255,6.61,12.375,4.49,0.292,5.61,9.953,0.255],"r":[40,6,10,5,3]},{"n":"Nature of the Beast","y":2013,"c":"Marath, Will of the Wild","m":[4.567,0.203,10.967,19.26,2.65,11.742,6.83,9.27,6.638,0.305,5.763,9.985,0.39],"r":[42,4,6,10,4]},{"n":"Nature's Vengeance","y":2018,"c":"Lord Windgrace","m":[5.285,0.217,10.543,41.58,14.813,20.473,13.135,30.91,9.542,0.253,7.067,8.69,0.417],"r":[43,8,6,6,4]},{"n":"Necron Dynasties","y":2022,"c":"Szarekh, the Silent King","m":[3.95,0.098,10.852,42.998,1.425,19.613,11.86,21.155,2.757,0.237,5.84,8.498,0.23],"r":[37,11,5,7,1]},{"n":"Obscura Operation","y":2022,"c":"Kamiz, Obscura Oculus","m":[3.915,0.142,10.345,57.955,7.845,20.203,9.545,28.625,7.033,0.522,5.433,7.992,0.258],"r":[38,12,11,11,3]},{"n":"Odds and Ends","y":2026,"c":"Yennett, Cryptic Sovereign","m":[4.995,0.188,10.885,29.297,14.735,15.89,9.1,13.67,5.047,0.315,5.495,9.44,0.228],"r":[37,9,8,8,2]},{"n":"Open Hostility","y":2016,"c":"Saskia the Unyielding","m":[5.173,0.278,10.898,39.875,1.315,16.277,8.305,29.155,4.831,0.318,5.393,8.68,0.343],"r":[36,10,3,10,1]},{"n":"Painbow","y":2022,"c":"Jared Carthalion","m":[5.327,0.138,10.533,43.15,6.455,28.545,21.07,33.885,9.907,0.468,6.385,8.57,0.24],"r":[39,15,13,11,4]},{"n":"Paradox Power","y":2023,"c":"The Thirteenth Doctor + Yasmin Khan","m":[3.257,0.152,9.768,77.155,9.665,40.333,10.225,28.225,0.583,0.338,5.747,7.53,0.165],"r":[36,12,12,5,0]},{"n":"Party Time","y":2022,"c":"Nalia de'Arnise","m":[3.317,0.185,8.5,125.353,1.972,46.578,17.53,51.02,6.075,0.693,5.112,6.457,0.333],"r":[37,7,4,6,2]},{"n":"Peace Offering","y":2024,"c":"Ms. Bumbleflower","m":[4.09,0.095,8.898,114.707,52.98,66.252,28.325,32.995,7.193,0.88,6.622,7.452,0.135],"r":[38,12,13,7,1]},{"n":"Peer Through Time","y":2014,"c":"Teferi, Temporal Archmage","m":[5.138,0.077,10.905,23.235,12,15.45,11.505,13.605,2.504,0.568,5.527,9.74,0.193],"r":[38,10,13,9,2]},{"n":"Phantom Premonition","y":2021,"c":"Ranar the Ever-Watchful","m":[3.953,0.138,10.908,34.09,3.667,15.055,8.835,18.73,7.691,0.48,5.39,9.088,0.24],"r":[36,11,8,12,4]},{"n":"Planar Portal","y":2021,"c":"Prosper, Tome-Bound","m":[3.683,0.095,10.967,32.648,15.002,14.418,8.68,20.615,5.624,0.615,5.575,9.113,0.135],"r":[39,12,6,14,0]},{"n":"Planeswalker Party","y":2023,"c":"Commodore Guff","m":[3.83,0.13,10.977,30.462,7.367,10.693,5.78,22.75,10.322,0.247,5.737,9.402,0.23],"r":[38,13,6,10,4]},{"n":"Plunder the Graves","y":2015,"c":"Meren of Clan Nel Toth","m":[3.985,0.107,10.89,40.383,1.565,18.233,11.115,19.825,6.353,0.152,5.985,8.617,0.24],"r":[38,6,7,10,3]},{"n":"Plunder the Graves","y":2017,"c":"Meren of Clan Nel Toth","m":[3.985,0.107,10.89,40.383,1.565,18.233,11.115,19.825,6.353,0.152,5.985,8.617,0.24],"r":[38,6,7,10,3]},{"n":"Political Puppets","y":2011,"c":"Zedruu the Greathearted","m":[4.918,0.265,10.963,31.335,19.335,15.412,9.66,14.93,13.585,0.835,5.475,9.223,0.297],"r":[34,5,8,15,3]},{"n":"Power Hungry","y":2013,"c":"Prossh, Skyraider of Kher","m":[6.963,0.26,10.86,33.535,0.838,16.32,10.92,24.945,10.787,0.182,5.338,9.1,0.352],"r":[39,4,1,12,5]},{"n":"Primal Genesis","y":2019,"c":"Ghired, Conclave Exile","m":[5.348,0.19,10.563,44.245,6.793,24.03,14.535,36.095,2.781,0.362,5.862,8.575,0.31],"r":[39,4,11,6,2]},{"n":"Prismari Artistry","y":2026,"c":"Rootha, Mastering the Moment","m":[3.882,0.092,8.113,138.965,6.303,46.242,23.57,85.7,23.39,0.858,5.388,5.832,0.177],"r":[38,8,12,7,3]},{"n":"Prismari Performance","y":2021,"c":"Zaffai, Thunder Conductor","m":[3.792,0.135,10.818,32.053,7.725,18.848,11.32,13.15,0.765,0.435,5.418,9.203,0.295],"r":[37,10,16,4,1]},{"n":"Quandrix Unlimited","y":2026,"c":"Zimone, Infinite Analyst","m":[3.145,0.083,10.14,65.775,4.52,30.195,7.165,39.435,13.315,0.693,5.622,7.758,0.12],"r":[37,8,9,11,3]},{"n":"Quantum Quandrix","y":2021,"c":"Adrix and Nev, Twincasters","m":[3.805,0.07,10.572,42.88,7.707,24.473,12.25,19.585,9.191,0.385,6.147,8.77,0.21],"r":[40,8,11,7,3]},{"n":"Quick Draw","y":2024,"c":"Stella Lee, Wild Card","m":[2.9,0.122,10.855,37.51,13.64,14.648,8.42,20.49,5.447,0.485,5.598,8.887,0.135],"r":[38,7,18,4,1]},{"n":"Raining Cats and Dogs","y":2024,"c":"Rin and Seri, Inseparable","m":[4.375,0.138,10.098,63.755,3.627,29.608,14.925,28.93,7.706,0.268,5.702,7.75,0.258],"r":[36,7,8,7,1]},{"n":"Reap the Tides","y":2020,"c":"Aesi, Tyrant of Gyre Strait","m":[5.275,0.063,10.37,47.517,12.44,30.402,18.665,19.37,2.871,0.59,7.463,8.467,0.175],"r":[44,6,11,10,3]},{"n":"Rebellion Rising","y":2023,"c":"Neyali, Suns' Vanguard","m":[3.868,0.125,9.555,77.655,10.252,43.538,17.245,34.185,18.044,0.55,5.61,7.825,0.188],"r":[38,9,4,5,4]},{"n":"Reign of Dragons","y":2026,"c":"Lathliss, Dragon Queen","m":[5.277,0.102,9.662,79.603,4.8,35.83,18.8,41.2,10.418,0.46,5.327,7.577,0.203],"r":[38,12,10,9,4]},{"n":"Revenant Recon","y":2024,"c":"Mirko, Obsessive Theorist","m":[3.308,0.278,10.908,31.54,3.565,13.258,11.48,17.405,4.27,0.27,5.282,9.455,0.333],"r":[37,7,10,10,1]},{"n":"Revival Trance","y":2025,"c":"Terra, Herald of Hope","m":[3.26,0.155,10.373,59.825,8.053,24.41,17.825,31.27,8.988,0.448,5.495,7.912,0.235],"r":[37,10,8,9,3]},{"n":"Riders of Rohan","y":2023,"c":"Éowyn, Shieldmaiden","m":[5.235,0.14,8.793,117.987,12.545,43.657,20.235,47.435,13.708,0.685,5.36,7.21,0.185],"r":[38,7,16,13,2]},{"n":"Riveteer Rampage","y":2022,"c":"Henzie \"Toolbox\" Torre","m":[3.575,0.11,10.6,46.892,4.045,22.918,11.975,21.415,3.11,0.168,6.168,8.438,0.228],"r":[39,14,10,6,3]},{"n":"Ruthless Regiment","y":2020,"c":"Jirina Kudro","m":[4.317,0.217,9.088,104.255,3.373,36.54,21.76,74.265,14.664,0.497,5.05,6.758,0.34],"r":[36,8,5,13,4]},{"n":"Science!","y":2024,"c":"Dr. Madison Li","m":[3.632,0.135,10.318,52.74,16.145,25.793,11.145,24.845,3.408,0.41,5.688,8.37,0.182],"r":[37,13,10,7,1]},{"n":"Scions & Spellcraft","y":2025,"c":"Y'shtola, Night's Blessed","m":[4.107,0.215,10.557,53.733,3.44,17.85,7.99,27.565,7.034,0.545,5.27,8.125,0.307],"r":[37,9,11,12,2]},{"n":"Scrappy Survivors","y":2024,"c":"Dogmeat, Ever Loyal","m":[4.275,0.297,10.893,40.528,2.417,13.432,7.76,21.565,0.832,0.302,5.207,8.69,0.507],"r":[38,6,8,4,2]},{"n":"Seize Control","y":2015,"c":"Mizzix of the Izmagnus","m":[3.837,0.077,10.932,27.207,7.933,10.662,6.465,11.94,4.124,0.603,5.595,9.73,0.325],"r":[39,4,13,12,2]},{"n":"Silverquill Influence","y":2026,"c":"Killian, Decisive Mentor","m":[3.09,0.083,10.315,58.697,19.47,26.358,10.675,31.925,11.726,0.51,5.635,7.843,0.14],"r":[37,4,9,5,1]},{"n":"Silverquill Statement","y":2021,"c":"Breena, the Demagogue","m":[3.04,0.098,10.685,40.148,4.082,20.392,8.15,19.82,4.137,0.263,5.435,8.825,0.203],"r":[40,6,7,5,4]},{"n":"Sliver Swarm","y":2023,"c":"Sliver Gravemother","m":[6.308,0.207,10.425,53.102,7.513,22.365,14.225,32.79,5.5,0.025,5.555,8.168,0.362],"r":[37,8,9,4,2]},{"n":"Sneak Attack","y":2020,"c":"Anowon, the Ruin Thief","m":[3.737,0.085,10.557,50.767,10.46,24.47,12.505,26.53,3.468,0.448,5.615,8.123,0.165],"r":[38,7,6,7,3]},{"n":"Spirit Squadron","y":2021,"c":"Millicent, Restless Revenant","m":[5.725,0.237,10.785,41.765,4.57,18.295,9.375,27.225,7.253,0.278,4.883,8.65,0.33],"r":[35,8,8,4,4]},{"n":"Squirreled Away","y":2024,"c":"Hazel of the Rootbloom","m":[3.915,0.142,10.383,57.955,5.845,25.615,12.775,27.85,10.553,0.458,5.298,7.97,0.297],"r":[38,5,7,11,1]},{"n":"Stalwart Unity","y":2016,"c":"Kynaios and Tiro of Meletis","m":[5.3,0.18,10.832,31.375,10.39,14.158,7.875,19.38,0.699,0.438,6.143,9.3,0.24],"r":[40,7,6,5,1]},{"n":"Subjective Reality","y":2018,"c":"Aminatou, the Fateshifter","m":[3.775,0.175,10.953,27.97,18.633,14.885,10.97,15.035,3.562,0.325,5.843,9.355,0.217],"r":[40,7,14,6,3]},{"n":"Sultai Arisen","y":2025,"c":"Kotis, Sibsig Champion","m":[3.962,0.25,10.27,62.8,2.865,25.855,15.415,25.245,2.685,0.258,6.04,7.688,0.305],"r":[37,10,7,7,1]},{"n":"Swell the Host","y":2015,"c":"Ezuri, Claw of Progress","m":[3.857,0.1,10.185,67.537,6.89,26.052,15.04,20.58,3.297,0.297,6.018,7.423,0.23],"r":[41,9,12,8,3]},{"n":"Sworn to Darkness","y":2014,"c":"Ob Nixilis of the Black Oath","m":[4.628,0.058,10.828,44.343,3.84,15.235,10.575,30.83,3.663,0.335,5.545,8.445,0.205],"r":[40,8,8,13,3]},{"n":"Symbiotic Swarm","y":2020,"c":"Kathril, Aspect Warper","m":[5.3,0.268,10.813,41.99,1.653,18.02,11.59,22.22,0.133,0.138,5.9,8.545,0.395],"r":[38,9,6,7,1]},{"n":"Temur Roar","y":2025,"c":"Eshki, Temur's Roar","m":[3.473,0.135,10.04,63.922,9.967,28.71,16,27.035,4.739,0.545,6.082,7.827,0.21],"r":[37,12,6,9,4]},{"n":"The Fantastic Four","y":2026,"c":"Mister Fantastic","m":[3.2,0.08,10.227,57.405,12.76,31.538,12.295,22.775,10.756,0.698,6.26,8.55,0.128],"r":[37,10,8,9,3]},{"n":"The Host of Mordor","y":2023,"c":"Sauron, Lord of the Rings","m":[7.465,0.188,10.755,42.86,3.493,19.07,13.15,31.03,2.836,0.273,5.348,8.553,0.323],"r":[38,10,10,11,3]},{"n":"The Ruinous Powers","y":2022,"c":"Abaddon the Despoiler","m":[5.035,0.125,10.518,52.41,8.93,20.887,12.88,30.26,5.432,0.01,5.465,8.15,0.362],"r":[38,8,7,5,6]},{"n":"Timeless Wisdom","y":2020,"c":"Gavi, Nest Warden","m":[5,0.195,10.8,37.15,4.563,17.407,9.47,21.655,7.58,0.495,5.2,8.883,0.275],"r":[39,9,7,9,5]},{"n":"Timey-Wimey","y":2023,"c":"The Tenth Doctor + Rose Tyler","m":[2.478,0.225,10.988,36.995,1.75,14.328,8.245,16.485,8.411,0.22,5.17,8.88,0.242],"r":[37,9,5,6,5]},{"n":"Tinker Time","y":2023,"c":"Gimbal, Gremlin Prodigy","m":[5.12,0.212,9.627,73.75,2.81,46.263,21.37,25.25,10.161,0.547,5.287,7.75,0.31],"r":[38,12,6,7,2]},{"n":"Token Triumph","y":2022,"c":"Emmara, Soul of the Accord","m":[2.255,0.14,10.055,64.582,5.74,29.172,12.07,24.96,5.516,0.335,5.745,7.857,0.217],"r":[39,10,9,7,2]},{"n":"Tramplesaurus Rex","y":2026,"c":"Ghalta, Primal Hunger","m":[7.35,0.107,10.227,59.495,8.898,30.387,10.97,48.605,1.676,0.36,5.482,7.902,0.22],"r":[39,11,11,6,1]},{"n":"Tricky Terrain","y":2024,"c":"Omo, Queen of Vesuva","m":[3.132,0.063,10.553,37.042,10.787,18.637,8.305,23.095,11.392,0.502,6.225,9.248,0.165],"r":[44,8,15,8,3]},{"n":"Turtle Power!","y":2026,"c":"Leonardo, the Balance + Michelangelo, the Heart","m":[2.375,0.135,9.342,89.347,2.897,43.133,11.675,23.845,8.574,0.415,5.452,7.23,0.16],"r":[39,6,6,9,5]},{"n":"Tyranid Swarm","y":2022,"c":"The Swarmlord","m":[5.793,0.065,10.34,64.425,1.68,39.282,18.24,38.735,6.358,0.223,6.457,7.94,0.242],"r":[39,12,5,7,1]},{"n":"Undead Unleashed","y":2021,"c":"Wilhelt, the Rotcleaver","m":[3.792,0.065,10.328,53.547,12.115,31.038,14.915,27.235,2.233,0.325,5.615,8.082,0.15],"r":[40,7,3,5,1]},{"n":"Upgrades Unleashed","y":2022,"c":"Chishiro, the Shattered Blade","m":[3.913,0.095,9.137,97.983,4.84,55.61,17.62,34.045,5.948,0.357,5.77,7.265,0.22],"r":[36,7,7,4,3]},{"n":"Urza's Iron Alliance","y":2022,"c":"Urza, Chief Artificer","m":[4.665,0.22,9.072,110.275,7.072,107.308,24.69,69.565,19.073,0.585,5.12,7.628,0.323],"r":[36,8,9,6,4]},{"n":"Vampiric Bloodline","y":2021,"c":"Strefan, Maurer Progenitor","m":[3.857,0.168,10.512,53.017,4.335,22.117,11.705,30.59,1.678,0.44,5.237,8.133,0.255],"r":[37,7,6,11,2]},{"n":"Vampiric Bloodlust","y":2017,"c":"Edgar Markov","m":[6.558,0.147,10.148,55.142,2.285,28.55,16.115,33.75,5.927,0.345,5.213,8.232,0.237],"r":[37,5,6,11,3]},{"n":"Veloci-Ramp-Tor","y":2023,"c":"Pantlaza, Sun-Favored","m":[4.692,0.102,10.675,48.163,4.947,24.53,13.635,26.85,4.212,0.367,6.063,8.252,0.233],"r":[39,13,7,10,2]},{"n":"Virtue and Valor","y":2023,"c":"Ellivere of the Wild Court","m":[4.303,0.165,10.387,58.26,15.15,24.918,11.59,32.07,5.851,0.432,5.433,7.723,0.205],"r":[39,4,9,4,2]},{"n":"Wade into Battle","y":2015,"c":"Kalemne, Disciple of Iroas","m":[3.788,0.117,9.877,78.162,1.1,23.477,14.855,27.88,8.67,0.352,5.34,6.987,0.295],"r":[39,11,3,4,8]},{"n":"Wade into Battle","y":2018,"c":"Kalemne, Disciple of Iroas","m":[3.788,0.117,9.877,78.162,1.1,23.477,14.855,27.88,8.67,0.352,5.34,6.987,0.295],"r":[39,11,3,4,8]},{"n":"Wakanda Forever","y":2026,"c":"T'Challa, the Black Panther","m":[3.098,0.09,10.287,60.605,5.793,23.405,10.33,21.345,7.221,0.443,5.558,7.853,0.145],"r":[38,9,13,9,3]},{"n":"We Are the Borg","y":2026,"c":"The Borg Queen","m":[6.838,0.13,10.115,62.167,2.447,28.477,15.78,38.755,2.896,0.403,5.43,8.145,0.282],"r":[38,9,7,7,2]},{"n":"Witherbloom Pestilence","y":2026,"c":"Dina, Essence Brewer","m":[3.15,0.122,10.592,50.25,2.993,20.81,8.895,27.1,15.27,0.463,5.645,8.3,0.2],"r":[37,6,4,8,3]},{"n":"Witherbloom Witchcraft","y":2021,"c":"Willowdusk, Essence Seer","m":[3.11,0.1,10.658,53.63,1.933,21.41,11.735,16.82,6.514,0.315,5.775,7.935,0.17],"r":[40,9,4,6,3]},{"n":"World Shaper","y":2025,"c":"Hearthhull, the Worldseed","m":[4.298,0.158,10.693,38.675,4.938,18.28,13.17,25.19,7.241,0.618,7.188,8.965,0.28],"r":[42,15,6,12,3]},{"n":"Wretched Ranks","y":2026,"c":"Ghoulcaller Gisa","m":[4.8,0.117,9.835,74.005,9.97,37.435,15.24,53.745,10.844,0.417,5.327,7.5,0.22],"r":[39,7,7,4,2]}];
+const MK=['cmd','stall','k120','dmg','cards','pow','wipe','kill','aggro','answer','lands','k40','bad'];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const h=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=(s)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase().split(' // ')[0].trim();
+const f1=(n)=>(Math.round(n*10)/10).toLocaleString('en-US'),pc=(n)=>Math.round(n*100)+'%',wn=(n)=>Math.round(n).toLocaleString('en-US');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+let store=load('cdt1',{decks:[],cur:0,over:{},set:{style:'asap',n:10000,minL:2}}),cards=load('cdt1c',{}),warned=false;
+const save=()=>{try{localStorage.setItem('cdt1',JSON.stringify(store))}catch{if(!warned){warned=true;alert('This browser is out of space, so your latest change may not be saved. Delete an old deck, or make a backup.')}}};
+const saveCards=()=>{try{localStorage.setItem('cdt1c',JSON.stringify(cards))}catch{const used=new Set(store.decks.flatMap(d=>d.versions.flatMap(v=>v.list.map(x=>key(x[1])))));for(const k in cards)if(!used.has(k))delete cards[k];try{localStorage.setItem('cdt1c',JSON.stringify(cards))}catch{}}};
+let tab='deck',busy=null,focus=null,rp=null,turn=0,cmpMode='versions',swapRes=null,cmpSel={},stop=null;
+const deck=()=>store.decks[store.cur]||null,ver=(d=deck())=>d&&d.versions[d.versions.length-1];
+
+/* ---- lists ---- */
+function parseList(t){
+  const out={main:[],cmd:[],side:[],bad:[]};let sec='main';
+  for(let raw of t.split(/\r?\n/)){
+    let l=raw.trim();if(!l)continue;
+    const s=l.match(/^(?:\[|\/\/|#)?\s*(commanders?|command zone|companions?|sideboard|maybeboard|considering|tokens|metadata|shop|attractions|stickers|deck|main(?:board|deck)?|creatures?|instants?|sorcer(?:y|ies)|artifacts?|enchantments?|planeswalkers?|lands?|battles?|about|name .*)\s*(?:\(\d+\))?\]?:?\s*(?:\(\d+\))?$/i);
+    if(s){const k=s[1].toLowerCase();sec=/^command/.test(k)?'cmd':/side/.test(k)?'side':/maybe|consider|token|meta|shop|about|companion|attraction|sticker|^name/.test(k)?'skip':'main';continue}
+    if(sec==='skip'||/^(\/\/|#|\[)/.test(l)||/^\w+=/.test(l))continue;
+    let to=sec;if(/^SB:/i.test(l)){to='side';l=l.slice(3).trim()}if(/\*CMDR\*|\[commander[^\]]*\]/i.test(l))to='cmd';
+    const m=l.match(/^(\d+)\s*x?\s+(.+)$/i);let n=m?+m[1]:1,nm=m?m[2]:l;
+    nm=nm.split('|')[0].replace(/\s*[*^\[].*$/,'').replace(/\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?\s*(F|E)?$/,'').replace(/\s+#.*$/,'').replace(/\+$/,'').replace(/\s\/\s/,' // ').trim();
+    if(nm.length<2||nm.length>150||n>99){out.bad.push(raw);continue}
+    out[to].push([n,nm]);
+  }
+  return out;
+}
+const merge=(a)=>{const m=new Map();for(const[n,x]of a){const k=key(x);m.has(k)?m.get(k)[0]+=n:m.set(k,[n,x])}return[...m.values()]};
+const slim=(c)=>{const p=(f)=>({name:f.name,mana_cost:f.mana_cost,type_line:f.type_line,oracle_text:f.oracle_text,power:f.power,toughness:f.toughness});const o={...p(c),cmc:c.cmc,color_identity:c.color_identity,layout:c.layout,leg:(c.legalities||{}).commander,usd:(c.prices||{}).usd||(c.prices||{}).usd_foil||null,gc:c.game_changer?1:0,img:((c.image_uris||(c.card_faces&&c.card_faces[0].image_uris))||{}).normal,uri:c.scryfall_uri};if(c.card_faces)o.card_faces=c.card_faces.map(p);return o};
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+async function fetchCards(names,tell){
+  const need=[...new Map(names.filter(n=>!cards[key(n)]).map(n=>[key(n),n])).values()],miss=[];
+  const keep=(c,asked)=>{const s=slim(c);cards[key(c.name)]=s;if(c.card_faces)cards[key(c.card_faces[0].name)]=s;if(asked)cards[key(asked)]=s};
+  for(let i=0;i<need.length;i+=75){
+    tell&&tell(`Looking up cards, ${Math.min(i+75,need.length)} of ${need.length}`);
+    const part=need.slice(i,i+75);if(i)await wait(150);
+    const r=await fetch('https://api.scryfall.com/cards/collection',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({identifiers:part.map(n=>({name:n.split(' // ')[0]}))})});
+    if(!r.ok)throw new Error('Scryfall answered with error '+r.status);
+    const j=await r.json();(j.data||[]).forEach(c=>keep(c));
+  }
+  for(const n of need)if(!cards[key(n)]){await wait(120);const r=await fetch('https://api.scryfall.com/cards/named?fuzzy='+encodeURIComponent(n),{headers:{Accept:'application/json'}});if(r.ok)keep(await r.json(),n);else miss.push(n)}
+  saveCards();return miss;
+}
+const card=(n)=>cards[key(n)];
+const canLead=(c)=>c&&(/Legendary/.test((c.type_line||'').split(' // ')[0])&&/Creature|Vehicle|Spacecraft|Background/.test((c.type_line||'').split(' // ')[0])||/can be your commander/i.test(c.oracle_text||''));
+function findCmd(p){ // returns {cmd, main, sure}
+  let main=merge(p.main);const cnt=()=>main.reduce((a,x)=>a+x[0],0);
+  let cmd=p.cmd.map(x=>x[1]),sure=!!cmd.length;
+  if(!cmd.length&&p.side.length<=2){const s=p.side.map(x=>x[1]).filter(n=>canLead(card(n)));if(s.length){cmd=s;sure=true}}
+  if(!cmd.length){const legs=main.map(x=>x[1]).filter(n=>canLead(card(n)));const all=new Set(main.flatMap(x=>(card(x[1])||{}).color_identity||[]));const fit=legs.filter(n=>[...all].every(k=>card(n).color_identity.includes(k)));const pick=fit[0]||legs[0];if(pick)cmd=[pick];sure=fit.length===1}
+  for(const c of cmd)main=main.map(x=>key(x[1])===key(c)?[x[0]-1,x[1]]:x).filter(x=>x[0]>0);
+  return{cmd,main,sure,total:cnt()+cmd.length};
+}
+function issues(d,v){
+  const out=[],tot=v.list.reduce((a,x)=>a+x[0],0)+d.cmd.length;if(!d.cmd.length)out.push('No commander picked yet.');
+  if(tot!==100)out.push(`${tot} cards. A Commander deck needs exactly 100.`);
+  const ci=new Set(d.cmd.flatMap(n=>(card(n)||{}).color_identity||[]));const off=[],ban=[],dup=[];
+  for(const[n,x]of v.list){const c=card(x);if(!c)continue;if(d.cmd.length&&(c.color_identity||[]).some(k=>!ci.has(k)))off.push(x);if(c.leg&&c.leg!=='legal')ban.push(x);if(n>1&&!/Basic/.test(c.type_line)&&!/deck can have/i.test(c.oracle_text||''))dup.push(x)}
+  if(off.length)out.push('Outside your commander\'s colors: '+off.join(', '));if(ban.length)out.push('Not legal in Commander: '+ban.join(', '));if(dup.length)out.push('More than one copy: '+dup.join(', '));
+  const un=v.list.filter(x=>!card(x[1])).map(x=>x[1]);if(un.length)out.push('Not found, so left out of tests: '+un.join(', '));
+  return out;
+}
+const comp=(n)=>{const c=card(n);return c?E.compile(c,store.over[key(n)]):null};
+
+/* ---- background work ---- */
+let wk=null,wid=0;const pend={};
+function worker(){
+  if(wk)return wk;
+  const glue='\nself.onmessage=(m)=>{const d=m.data;try{const r=job(d,(p)=>self.postMessage({id:d.id,p}));self.postMessage({id:d.id,r})}catch(e){self.postMessage({id:d.id,e:String(e&&e.message||e)})}};\n'+job.toString();
+  wk=new Worker(URL.createObjectURL(new Blob([$('#engine').textContent+glue],{type:'text/javascript'})));
+  wk.onmessage=(m)=>{const q=pend[m.data.id];if(!q)return;if(m.data.p!=null)q.tick&&q.tick(m.data.p);else{delete pend[m.data.id];m.data.e?q.no(new Error(m.data.e)):q.ok(m.data.r)}};
+  wk.onerror=(e)=>{for(const k in pend){pend[k].no(new Error(e.message||'The simulator stopped'));delete pend[k]}wk=null};
+  return wk;
+}
+function job(d,tick){
+  const memo={},C=(x)=>{if(!memo[x[1]]){memo[x[1]]=E.compile(d.cards[x[1]],d.over[x[1]]);memo[x[1]].key=x[1]}return memo[x[1]]};const main=[];for(const x of d.list)for(let i=0;i<x[0];i++)main.push(C(x));
+  const D=E.prep(main,d.cmd.map(n=>C([1,n])));
+  if(d.kind==='replay')return E.play(D,d.set,d.seed,true).replay;
+  const w=d.stress?.72:1,r=E.test(D,d.set,d.n,d.seed||1,(p)=>tick(p*w));
+  if(d.stress){let k=0;r.x=E.stress(D,{style:'asap'},Math.round(d.n/10),5,()=>tick(w+(++k)*.09))}
+  return r;
+}
+function run(kind,d,v,extra={},tick){
+  const list=v.list.filter(x=>card(x[1])).map(x=>[x[0],key(x[1])]),cmd=d.cmd.filter(card).map(key),cs={},ov={};
+  for(const k of[...list.map(x=>x[1]),...cmd]){cs[k]=cards[k];if(store.over[k])ov[k]=store.over[k]}
+  const id=++wid;return new Promise((ok,no)=>{pend[id]={ok,no,tick};worker().postMessage({id,kind,list,cmd,cards:cs,over:ov,set:store.set,n:store.set.n,...extra})});
+}
+async function busyRun(label,fn){ if(busy)return;busy={label,p:0};render();try{return await fn((p)=>{busy.p=p;const e=$('progress');if(e)e.value=p})}catch(e){alert('That didn\'t work: '+e.message)}finally{busy=null;render()} }
+
+/* ---- results ---- */
+const sorted=MK.map((_,i)=>PRE.map(p=>p.m[i]).sort((a,b)=>a-b));
+const pct=(k,v,up=true)=>{const a=sorted[MK.indexOf(k)];let n=0;for(const x of a)n+=x<v?1:x===v?.5:0;n/=a.length;return up?n:1-n};
+const letter=(p)=>p>=.8?'A':p>=.6?'B':p>=.35?'C':p>=.15?'D':'F';
+function grades(r){if(!r.x)return[];const g=[['Slow, grindy decks',pct('cards',r.m.cards.v),`You draw ${f1(r.m.cards.v)} extra cards in 10 turns`],['Combo',pct('answer',r.m.answer.v),`Ready to stop a turn 7 win, or already won, ${pc(r.m.answer.v)} of the time`],['Fast aggro',pct('aggro',r.x.aggro),`About ${wn(r.x.aggro)} life left on turn 8 under heavy attack`],['Heavy removal',pct('kill',r.x.kill),`${wn(r.x.kill)} damage by turn 8 if your commander dies twice`],['Board wipes',pct('wipe',r.x.wipe),`${wn(r.x.wipe)} power back by turn 8 after a turn 5 wipe`]];return g.map(([n,p,w])=>({n,p,w,g:letter(p)})).sort((a,b)=>b.p-a.p)}
+const WHY=[['few','Too few lands','#F0B27C'],['color','Wrong colors','#8DB9E2'],['many','Too many lands','#EDE7CF'],['slow','No early plays','#A08FC4'],['empty','Out of cards','#5E6C65']];
+const oneIn=(p)=>p<.02?'Almost no games stall':`About 1 game in ${Math.max(2,Math.round(1/p))} stalls`;
+const FOC=[['ctr','Counters','+1/+1 counters on your board'],['cre','Creatures','Creatures you control'],['pow','Power','Total power on your board'],['mana','Mana','Mana you can spend'],['cards','Extra cards','Cards drawn beyond one a turn']];
+function autoFocus(d,v){const n={ctr:0,cre:0};for(const[,x]of v.list){const c=comp(x);if(!c)continue;if(c.roles.has('counters'))n.ctr++;if(c.roles.has('tokens'))n.cre++}for(const x of d.cmd){const c=comp(x);if(c){if(c.roles.has('counters'))n.ctr+=8;if(c.roles.has('tokens'))n.cre+=8}}return Math.max(n.ctr,n.cre)<9?'pow':n.ctr>n.cre?'ctr':'cre'}
+function chart(r,k){const a=r.curve[k],mx=Math.max(...a,1),dot=(k==='ctr'||k==='cre')&&mx<=32;return`<div class="ch" role="img" aria-label="${a.map((v,i)=>`turn ${i+1}: ${f1(v)}`).join(', ')}">${a.map((v,i)=>`<div><b>${v>=10?wn(v):f1(v)}</b>${dot?`<div class="dots">${'<s></s>'.repeat(Math.round(v))}</div>`:`<i style="height:${Math.max(1,v/mx*125)}px"></i>`}T${i+1}</div>`).join('')}</div>`}
+const ROWS=[['cmd','Commander lands on turn',-1,f1,.08],['stall','Games stalled on mana',-1,pc,.008],['dmg','Unblocked damage by turn 8',1,wn,1.5],['pow','Power on board, turn 8',1,wn,1],['cards','Extra cards in 10 turns',1,f1,.15],['lands','Lands in play, turn 6',1,f1,.04],['color','Games with wrong colors',-1,(n)=>(n*100).toFixed(1)+'%',.005]];
+function verdict(a,b,up,min){const d=b.v-a.v,se=Math.hypot(a.se,b.se);return Math.abs(d)<min||Math.abs(d)<2.7*se?0:Math.sign(d)*up}
+const TAG=(v)=>v>0?'<span class="tag" style="background:var(--good);color:#0F1A24">Better</span>':v<0?'<span class="tag" style="background:var(--bad);color:#22180E">Worse</span>':'<span class="tag" style="background:var(--s2)">Too close to call</span>';
+function table(a,b){return ROWS.map(([k,n,up,fm,min])=>`<div class="li"><div class="g"><span class="mu sm">${n}</span><div style="font-size:19px"><span class="mu">${fm(a.m[k].v)} to </span><b style="display:inline">${fm(b.m[k].v)}</b></div></div>${TAG(verdict(a.m[k],b.m[k],up,min))}</div>`).join('')}
+function sumUp(a,b){const g=[],w=[];const nm={cmd:['a faster commander','a slower commander'],stall:['fewer mana problems','more mana problems'],dmg:['more damage','less damage'],pow:['a bigger board','a smaller board'],cards:['more cards','fewer cards'],lands:['more lands','fewer lands'],color:['better colors','worse colors']};for(const[k,,up,,min]of ROWS){const v=verdict(a.m[k],b.m[k],up,min);if(v>0)g.push(nm[k][0]);if(v<0)w.push(nm[k][1])}const c=(s)=>s.charAt(0).toUpperCase()+s.slice(1),j=(x)=>x.slice(0,2).join(' and ');return!g.length&&!w.length?'No real difference.':g.length&&!w.length?c(j(g))+', with no downside I can measure.':!g.length?c(j(w))+', with no upside I can measure.':c(j(g))+', but '+j(w)+'.'}
+
+/* ---- screens ---- */
+const empty=()=>`<div class="st" style="max-width:560px;margin:auto"><h1>Test any Commander deck</h1><p class="mu">Paste a list from Moxfield, Archidekt, Mana Pool, Forge or anywhere else. It plays thousands of solo games and shows you what works and what doesn't.</p><button class="b p big" data-a="new">Add a deck</button><button class="b" data-a="restore">Restore a backup</button></div>`;
+const pips=(s)=>[...(s||'').split(' // ')[0].matchAll(/\{([^}]+)\}/g)].map(m=>`<span class="pip" style="background:${({W:'#EDE7CF',U:'#8DB9E2',B:'#B3A8C6',R:'#E9967F',G:'#8CCBA2'})[m[1]]||'#B9C1BC'}">${h(m[1])}</span>`).join('');
+const TYPES=[['Creatures',/Creature/],['Planeswalkers',/Planeswalker/],['Artifacts',/Artifact/],['Enchantments',/Enchantment/],['Instants',/Instant/],['Sorceries',/Sorcery/],['Lands',/Land/]];
+const rowCard=(n,x)=>{const c=card(x),k=c&&comp(x),lock=(deck().locks||[]).includes(key(x));return`<button class="li" data-card="${h(x)}"><span class="g"><b>${n>1?n+' ':''}${h(x)}${lock?' <span class="mu sm">locked</span>':''}</b><span class="mu sm">${h(k?k.reads[0]:'Not found')}</span></span><span style="white-space:nowrap">${pips(c&&(c.mana_cost||(c.card_faces||[{}])[0].mana_cost))}</span></button>`};
+function guesses(d,v){return v.list.map(x=>x[1]).concat(d.cmd).filter(n=>{const c=comp(n);return c&&c.conf==='guess'&&!store.over[key(n)]})}
+function vDeck(){
+  const d=deck(),v=ver(d),iss=issues(d,v),gs=guesses(d,v),used=new Set();const usd=v.list.reduce((a,x)=>a+x[0]*(+(card(x[1])||{}).usd||0),0)+d.cmd.reduce((a,n)=>a+(+(card(n)||{}).usd||0),0),gc=v.list.filter(x=>(card(x[1])||{}).gc).map(x=>x[1]);
+  const cnt=(r)=>v.list.reduce((a,x)=>{const c=comp(x[1]);return a+(c&&r.some(q=>c.roles.has(q))?x[0]:0)},0);
+  return`<div class="two st l"><div class="st w"><h1>${h(d.name)}</h1><p class="mu">Version ${v.v}${iss.length?'':', 100 cards, all legal'}${usd?`, about $${wn(usd)}`:''}</p><div class="row"><button class="b p g" data-a="update">Update list</button><button class="b g" data-a="decks">My decks (${store.decks.length})</button></div></div>
+  ${iss.length?`<div class="card warn st w" style="gap:6px"><h2>Check your list</h2>${iss.map(i=>`<p>${h(i)}</p>`).join('')}</div>`:''}
+  <div class="st"><h2>Commander</h2>${d.cmd.map(n=>rowCard(1,n)).join('')}<button class="b t" style="align-self:flex-start" data-a="cmd">Change commander</button>
+  ${gs.length?`<div class="card warn st"><h2>${gs.length} card${gs.length>1?'s need':' needs'} a look</h2><p><b style="font-weight:600">${h(gs[0])}</b><br>I read this as: ${h(comp(gs[0]).reads.join('. '))}.</p><p class="mu sm">I couldn't use: ${h(comp(gs[0]).unread.join(' ').replace(/~/g,'this'))}</p><div class="row"><button class="b o g" data-ok="${h(gs[0])}">Good enough</button><button class="b g" data-card="${h(gs[0])}">Fix it</button></div>${gs.length>1?'<button class="b t" data-a="allok">Accept all as read</button>':''}</div>`:''}
+  <div class="card st" style="gap:6px"><h2>What's in it</h2><div class="lg">${[['Lands',['land']],['Ramp',['ramp']],['Card draw',['draw']],['Removal and counters',['removal','counter']],['Board wipes',['wipe']],['Tokens',['tokens']],['+1/+1 counters',['counters']]].map(([n,r])=>`<div><span>${n}</span><b>${cnt(r)}</b></div>`).join('')}</div><p class="mu sm">Cards can count in more than one group.${gc.length?' Game Changers: '+h(gc.join(', '))+'.':''}</p></div></div>
+  <div>${TYPES.map(([t,re],i)=>{const l=v.list.filter(x=>{const c=card(x[1]);if(!c||used.has(x[1])||!re.test(c.type_line.split(' // ')[0]))return false;if(t!=='Lands'&&/Land/.test(c.type_line.split(' // ')[0]))return false;used.add(x[1]);return true}).sort((a,b)=>(card(a[1]).cmc||0)-(card(b[1]).cmc||0)||a[1].localeCompare(b[1]));return l.length?`<details${i?'':' open'}><summary>${t}<span>${l.reduce((a,x)=>a+x[0],0)}</span></summary>${l.map(x=>rowCard(...x)).join('')}</details>`:''}).join('')}</div>
+  ${d.versions.length>1?`<div class="w st" style="gap:4px"><h2>Changes</h2>${d.versions.slice().reverse().filter(x=>x.v>1).map(x=>`<div class="li"><div class="g"><b>Version ${x.v}</b><span class="sm mu">${x.in?.length?'In: '+h(x.in.join(', ')):''}${x.out?.length?'<br>Out: '+h(x.out.join(', ')):''}${x.note?'<br>'+h(x.note):''}</span></div></div>`).join('')}</div>`:''}</div>`;
+}
+const prog=()=>`<div class="st" role="status"><p>${h(busy.label)}</p><progress max="1" value="${busy.p}"></progress></div>`;
+function vTest(){
+  const d=deck(),v=ver(d),r=v.res,can=d.cmd.length&&d.cmd.every(card);
+  const ctl=`<div class="st">${busy?prog():`<button class="b p big" data-a="run" ${can?'':'disabled'}>${r?'Run again':`Play ${wn(store.set.n)} games`}</button>`}<details><summary>Play style<span>${store.set.style==='later'?'Set up first':'Commander first'}</span></summary><div class="st" style="padding:4px 0 16px"><label>When to cast your commander<select data-set="style"><option value="asap">As soon as possible</option><option value="later" ${store.set.style==='later'?'selected':''}>Set up first, then cast it</option></select></label><label>Fewest lands you keep in an opening hand<select data-set="minL">${[2,3].map(n=>`<option ${store.set.minL==n?'selected':''}>${n}</option>`).join('')}</select></label><label>Games per test<select data-set="n">${[2000,10000,30000].map(n=>`<option value="${n}" ${store.set.n==n?'selected':''}>${wn(n)}</option>`).join('')}</select></label></div></details></div>`;
+  if(!r)return`<div class="st" style="max-width:640px;margin:auto"><h1>${h(d.name)}</h1><p class="mu">Version ${v.v} hasn't been tested yet. This plays your deck alone, so it measures speed and consistency, not whether you'd win a pod.</p>${ctl}</div>`;
+  const k=focus||autoFocus(d,v),bad=Object.values(r.why).reduce((a,b)=>a+b,0)||1,F=FOC.find(x=>x[0]===k),gs=grades(r),nm=(card(d.cmd[0])||{name:''}).name.split(/,| \/\/ /)[0];
+  const st=r.cards.filter(c=>!c.hold).sort((a,b)=>b.stuck-a.stuck).slice(0,6),hl=r.cards.filter(c=>c.hold).map(c=>c.name);
+  const WT={cost:'Costs too much when you draw it',color:'Often the wrong colors',other:'Castable, but other plays come first'};
+  return`<div class="st l two"><div class="st w"><h1>${h(nm)} lands on turn ${f1(r.m.cmd.v)}. ${oneIn(r.m.stall.v)}${r.m.stall.v<.02?'':' on mana'}.</h1><p class="mu">Version ${v.v}, ${wn(r.n)} solo games with no blockers or opponents.${v.stale?' You changed how a card works since this test, so run it again.':''}</p>${ctl}</div>
+  <div class="st"><div><h2>${F[2]}</h2><p class="mu sm">Average at the end of each turn</p></div>${chart(r,k)}<div class="chips">${FOC.map(x=>`<button class="chip" data-foc="${x[0]}" aria-pressed="${x[0]===k}">${x[1]}</button>`).join('')}</div></div>
+  <div class="st"><div><h2>Why bad games go bad</h2><p class="mu sm">${pc(r.m.bad.v)} of games had a real problem. The typical precon is ${pc(sorted[12][92])}.</p></div><div class="bar" aria-hidden="true">${WHY.map(([q,,c])=>`<span style="flex:${r.why[q]} 0 0;background:${c}"></span>`).join('')}</div><div class="lg">${WHY.map(([q,n,c])=>`<div><s style="background:${c}"></s><span>${n}</span><b>${pc(r.why[q]/bad)}</b></div>`).join('')}</div></div>
+  <div class="st" style="gap:4px"><h2>How you hold up against</h2><p class="mu sm">Graded against ${PRE.length} real Commander precons under the same pressure.</p>${gs.map(g=>`<div class="li"><div class="gd" style="background:${g.p>=.6?'var(--good)':g.p>=.35?'var(--mid)':'var(--bad)'}">${g.g}</div><div class="g"><b>${g.n}</b><span class="mu sm">${g.w}. Better than ${pc(g.p)} of precons.</span></div></div>`).join('')}</div>
+  <div class="st" style="gap:4px"><h2>Stuck in your hand longest</h2>${st.map(c=>`<button class="li" data-card="${h(c.name)}"><span class="g"><b>${h(c.name)}</b><span class="mu sm">${WT[c.why]}</span></span><span style="font-weight:600;color:var(--bad)">${f1(c.stuck)} turns</span></button>`).join('')}${hl.length?`<p class="mu sm" style="padding-top:8px">Can't judge these, since they need opponents: ${h(hl.join(', '))}. Don't cut them because of this test.</p>`:''}</div></div>`;
+}
+const DIFF=(a,b)=>{const m=(l)=>new Map(l.map(x=>[key(x[1]),x]));const A=m(a),B=m(b),i=[],o=[];for(const[k,x]of B){const n=x[0]-(A.get(k)?.[0]||0);if(n>0)i.push((n>1?n+' ':'')+x[1])}for(const[k,x]of A){const n=x[0]-(B.get(k)?.[0]||0);if(n>0)o.push((n>1?n+' ':'')+x[1])}return{in:i,out:o}};
+function vCompare(){
+  const d=deck(),v=ver(d);const seg=`<div class="chips">${[['versions','Versions'],['swap','Try a swap'],['precon','Precons']].map(([k,n])=>`<button class="chip" data-cm="${k}" aria-pressed="${cmpMode===k}">${n}</button>`).join('')}</div>`;let b='';
+  if(cmpMode==='swap'){
+    const names=v.list.map(x=>x[1]).filter(n=>card(n)&&!(d.locks||[]).includes(key(n))).sort((a,b)=>a.localeCompare(b));
+    b=`<h1>${swapRes?h(sumUp(swapRes.a,swapRes.b)):'Test a swap before you buy.'}</h1><label>Take out<select id="sw-o">${names.map(n=>`<option ${cmpSel.o===n?'selected':''}>${h(n)}</option>`).join('')}</select></label><label>Put in<input id="sw-i" placeholder="Card name" value="${h(cmpSel.i||'')}" autocomplete="off"></label>${busy?prog():`<button class="b p big" data-a="swap">Test this swap</button>`}${swapRes?`<div><p class="mu sm">${h(swapRes.o)} out, ${h(swapRes.i)} in. ${wn(swapRes.a.n)} games each, counting only games where you draw the card by turn 4.</p>${table(swapRes.a,swapRes.b)}</div>${swapRes.hold?`<p class="card warn">One of these cards only matters against opponents, so this can't show its real value.</p>`:''}<button class="b" data-a="keep">Keep this swap as version ${v.v+1}</button>`:'<p class="mu">It compares games where you draw each card early, so you see what the card itself adds. Over a whole season of games the effect is smaller.</p>'}`;
+  }else if(cmpMode==='precon'){
+    const r=v.res;const lead=key((card(d.cmd[0])||{name:''}).name).split(',')[0];const def=cmpSel.p??Math.max(0,PRE.findIndex(p=>key(p.c).split(',')[0]===lead));const p=PRE[def];
+    const R=[['cmd','Commander lands on turn',-1,f1],['dmg','Unblocked damage by turn 8',1,wn],['stall','Games stalled on mana',-1,pc],['cards','Extra cards in 10 turns',1,f1],['pow','Power on board, turn 8',1,wn],['wipe','Power back after a board wipe',1,wn],['kill','Damage if commander dies twice',1,wn],['aggro','Life left against fast aggro',1,wn]];
+    b=`${r&&r.x?`<h1>Faster than ${pc(pct('dmg',r.m.dmg.v))} of precons.</h1>`:'<h1>See how you stack up.</h1>'}<label>Precon<select data-pre>${PRE.map((x,i)=>[x,i]).sort((a,b)=>a[0].n.localeCompare(b[0].n)).map(([x,i])=>`<option value="${i}" ${i===def?'selected':''}>${h(x.n)} (${x.y})</option>`).join('')}</select></label><p class="mu">${h(p.c)}</p>${r&&r.x?`<div>${R.map(([k,n,up,fm])=>{const a=p.m[MK.indexOf(k)],q=r.m[k]?r.m[k].v:r.x[k],rel=Math.abs(q-a)/Math.max(Math.abs(a),Math.abs(q),.001);return`<div class="li"><div class="g"><span class="mu sm">${n}</span><div style="font-size:19px"><b style="display:inline">${fm(q)}</b><span class="mu"> you, ${fm(a)} them</span></div></div>${TAG(rel<.07?0:Math.sign(q-a)*up).replace('Too close to call','About even')}</div>`}).join('')}</div><p class="mu sm">Both decks played alone, so this compares speed and sturdiness. It isn't a win rate.</p>`:`<button class="b p big" data-a="gotest">Run your first test</button>`}`;
+  }else{
+    const vs=d.versions;if(vs.length<2)b=`<h1>Nothing to compare yet.</h1><p class="mu">Update your list and the new version shows up here next to the old one. To test one card first, use Try a swap.</p>`;
+    else{const A=cmpSel.a??vs.length-2,B=cmpSel.b??vs.length-1,a=vs[A]||vs[0],c=vs[B]||vs[vs.length-1],df=DIFF(a.list,c.list);const sel=(n,x)=>`<select data-vs="${n}" aria-label="Version">${vs.map((q,i)=>`<option value="${i}" ${i===x?'selected':''}>Version ${q.v}</option>`).join('')}</select>`;
+      b=`<div class="row"><div class="g">${sel('a',A)}</div><span class="mu">to</span><div class="g">${sel('b',B)}</div></div><h1>${a.res&&c.res?h(sumUp(a.res,c.res)):'Test both versions to compare them.'}</h1><p class="sm"><span class="mu">Out: </span>${h(df.out.join(', ')||'nothing')}<br><span class="mu">In: </span>${h(df.in.join(', ')||'nothing')}</p>${busy?prog():a.res&&c.res?`<div>${table(a.res,c.res)}</div>`:`<button class="b p big" data-a="runvs">Test both</button>`}`}
+  }
+  return`<div class="st" style="max-width:640px;margin:auto;gap:18px">${seg}${b}</div>`;
+}
+function vReplay(){
+  const d=deck(),v=ver(d);if(!v.res)return`<div class="st" style="max-width:640px;margin:auto"><h1>Watch a game.</h1><p class="mu">Run a test first, then step through a game turn by turn to check it plays your deck the way you would.</p><button class="b p big" data-a="gotest">Go to Test</button></div>`;
+  const picks=`<div class="chips">${[['typical','Typical game'],['good','Great game'],['bad','Bad game'],['random','Random game']].map(([k,n])=>`<button class="chip" data-rp="${k}" aria-pressed="${rp&&rp.k===k}">${n}</button>`).join('')}</div>`;
+  if(!rp||rp.id!==d.id+':'+v.v)return`<div class="st" style="max-width:640px;margin:auto;gap:18px"><h1>Pick a game to watch.</h1>${picks}</div>`;
+  const g=rp.g,t=g.turns[turn];const arrow=(x)=>`<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${x}"/></svg>`;
+  return`<div class="st" style="max-width:760px;margin:auto;gap:20px">${picks}<div class="row"><button class="b" data-tn="-1" aria-label="Previous turn" ${turn?'':'disabled'}>${arrow('M11.5 3.5 6 9l5.5 5.5')}</button><div class="g" style="text-align:center"><h1>Turn ${turn+1}</h1><p class="mu sm">${t.mana} mana, ${wn(t.dmg)} total damage${t.mon?', monarch':''}</p></div><button class="b" data-tn="1" aria-label="Next turn" ${turn<g.turns.length-1?'':'disabled'}>${arrow('M6.5 3.5 12 9l-5.5 5.5')}</button></div>
+  ${turn===0?`<p class="sm"><span class="mu">Opening hand${g.mull?` after ${g.mull} mulligan${g.mull>1?'s':''}`:''}: </span>${h(g.hand.join(', '))}</p>`:''}
+  <div class="st" style="gap:4px"><h2>What it did</h2><ol class="log">${t.log.length?t.log.slice(0,60).map(l=>`<li>${h(l)}</li>`).join(''):'<li class="mu">Nothing this turn.</li>'}${t.log.length>60?`<li class="mu">And ${t.log.length-60} more triggers.</li>`:''}</ol></div>
+  <div class="st"><h2>Board at end of turn</h2>${t.board.length?`<div class="bd">${t.board.slice(0,24).map(b=>`<button class="cr ${b.cmd?'c':''}" data-card="${h(b.full)}"><b>${b.k>1?b.k+' × ':''}${h(b.n)}</b>${b.c?`<div class="dots">${'<s></s>'.repeat(Math.min(15,b.c))}</div>`:''}<em>${b.p} power</em></button>`).join('')}</div>`:'<p class="mu">No creatures.</p>'}<p class="mu sm">${t.lands} lands${t.other.length?', '+h(t.other.join(', ')):''}</p></div>
+  <p class="sm"><span class="mu">Left in hand: </span>${h(t.hand.join(', ')||'nothing')}</p><button class="b" style="border-color:var(--bad);color:var(--bad)" data-a="wrong">Something's wrong, fix a card</button></div>`;
+}
+function render(){
+  $$('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const open=$$('#app details').map(x=>x.open);$('#app').innerHTML=!deck()?empty():{deck:vDeck,test:vTest,compare:vCompare,replay:vReplay}[tab]();
+  if(render.t===tab)$$('#app details').forEach((x,i)=>{if(open[i]!=null)x.open=open[i]});render.t=tab;
+}
+/* ---- sheets ---- */
+const dlg=$('#dlg');function sheet(x){dlg.innerHTML=`<div class="st">${x}</div>`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}dlg.addEventListener('click',(e)=>{if(e.target===dlg)dlg.close()});
+const close='<button class="b" data-a="close">Close</button>';
+const toText=(d,v)=>'Commander\n'+d.cmd.map(n=>'1 '+n).join('\n')+'\n\nDeck\n'+v.list.map(x=>x.join(' ')).join('\n');
+function sImport(d){sheet(`<h1>${d?'Update '+h(d.name):'Add a deck'}</h1>${d?'<label>What changed and why (optional)<input id="im-n" maxlength="300"></label>':'<label>Deck name<input id="im-n" maxlength="60" placeholder="Riders of Rohan"></label>'}<label>Deck list<textarea id="im-t" spellcheck="false" placeholder="1 Sol Ring&#10;1 Arcane Signet&#10;9 Plains">${d?h(toText(d,ver(d))):''}</textarea></label><label>Or pick a text file<input type="file" id="im-f" accept=".txt,.dck,.dec,text/plain"></label><p id="im-s" role="status" class="mu"></p><button class="b p big" data-a="${d?'save':'add'}">${d?'Save new version':'Add deck'}</button><button class="b" data-a="close">Cancel</button>`)}
+async function doImport(isNew){
+  const t=$('#im-t').value,note=$('#im-n').value.trim(),p=parseList(t),st=$('#im-s'),bt=dlg.querySelector('.b.p');if(!p.main.length){st.textContent='I couldn\'t find any cards in that. Each line should look like: 1 Sol Ring';return}
+  bt.disabled=true;let miss;try{miss=await fetchCards([...p.main,...p.cmd,...(p.side.length<=2?p.side:[])].map(x=>x[1]),(m)=>{st.textContent=m})}catch(e){bt.disabled=false;st.textContent=`I couldn't reach Scryfall (${e.message}). Check your connection and try again.`;return}
+  const fix=(x)=>[x[0],card(x[1])?card(x[1]).name:x[1]];for(const k of['main','cmd','side'])p[k]=p[k].map(fix);
+  const f=findCmd(p);let d;
+  if(isNew){d={id:Date.now().toString(36),name:note||f.cmd[0]||'New deck',cmd:f.cmd,versions:[{v:1,t:Date.now(),list:f.main}],locks:[]};store.decks.push(d);store.cur=store.decks.length-1}
+  else{d=deck();const o=ver(d),df=DIFF(o.list,f.main);const same=f.cmd.map(key).join()===d.cmd.map(key).join();if(!df.in.length&&!df.out.length&&same){bt.disabled=false;st.textContent='That\'s the same list as your current version.';return}d.cmd=f.cmd;d.versions.push({v:o.v+1,t:Date.now(),list:f.main,note,...df});if(d.versions.length>25)d.versions.shift()}
+  save();cmpSel={};swapRes=null;rp=null;focus=null;tab='deck';dlg.close();render();scrollTo(0,0);if(!f.sure||!f.cmd.length)sCmd(f.cmd.length?'I guessed your commander. Is this right?':'Which card is your commander?');
+}
+function sCmd(msg){const d=deck(),v=ver(d);const l=[...new Set([...d.cmd,...v.list.map(x=>x[1])])].filter(n=>canLead(card(n)));sheet(`<h1>${h(msg||'Pick your commander')}</h1><p class="mu">Pick two only if they have partner or a background.</p><div>${l.map(n=>`<label class="li" style="flex-direction:row;font-size:16px"><input type="checkbox" style="width:24px;min-height:24px;height:24px;accent-color:var(--gr)" value="${h(n)}" ${d.cmd.includes(n)?'checked':''}><span class="g">${h(n)}</span></label>`).join('')||'<p>No legendary creatures found in this list. Add your commander to the list and try again.</p>'}</div><button class="b p big" data-a="setcmd">Use this</button>`)}
+function sDecks(){sheet(`<h1>My decks</h1><div>${store.decks.map((d,i)=>`<div class="li"><button class="li g" style="border:0;padding:0" data-pick="${i}"><span class="g"><b>${h(d.name)}${i===store.cur?' <span class="mu sm">open now</span>':''}</b><span class="mu sm">${h(d.cmd.join(' and ')||'No commander')}, version ${ver(d).v}</span></span></button><button class="b t" style="color:var(--mu)" data-del="${i}">Delete</button></div>`).join('')||'<p class="mu">No decks yet.</p>'}</div><button class="b p big" data-a="new">Add a deck</button><button class="b" data-a="backup">Back up everything</button><button class="b" data-a="restore">Restore a backup</button>${deck()?'<button class="b" data-a="forge">Save this deck for Forge</button>':''}<p class="mu sm">Decks are saved only in this browser. Clearing its data deletes them, so back up now and then.</p>${close}`)}
+function sCard(n){
+  const c=card(n);if(!c)return;const k=comp(n),o=store.over[key(n)]||{role:'asis'},d=deck(),lk=(d.locks||[]).includes(key(n)),sk=[...new Set(k.skip)];
+  const opt=[['asis','Use what it read'],['none','Does nothing special'],['ramp','Makes mana'],['draw','Draws cards'],['tokens','Makes creature tokens'],['counters','Adds +1/+1 counters'],['boost','Boosts all your creatures'],['hold','Removal or protection, keep in hand']];
+  sheet(`<h1>${h(c.name)}</h1>${c.img?`<img class="ci" alt="${h(c.name)} card" src="${h(c.img)}">`:''}<p class="sm" style="white-space:pre-line">${h(c.oracle_text||(c.card_faces||[]).map(f=>f.name+'\n'+(f.oracle_text||'')).join('\n\n'))}</p><div class="card"><h2>What the simulator does with it</h2><p>${k.reads.map(h).join('.<br>')}.</p>${sk.length?`<p class="mu sm">Left out: ${h(sk.join(', ').toLowerCase())}.</p>`:''}${k.unread.length?`<p class="sm" style="color:var(--bad)">Couldn't use: ${h(k.unread.join(' ').replace(/~/g,'this'))}</p>`:''}</div>
+  <label>Change it to<select id="ov-r">${opt.map(([v,t])=>`<option value="${v}" ${o.role===v?'selected':''}>${t}</option>`).join('')}</select></label><div class="row" id="ov-x"><label class="g">How many<input id="ov-n" type="number" inputmode="numeric" min="1" max="20" value="${o.n||1}"></label><label class="g" id="ov-pl">Token size<input id="ov-p" type="number" inputmode="numeric" min="1" max="20" value="${o.p||1}"></label><label class="g" id="ov-wl">When<select id="ov-w"><option value="cast">When you cast it</option><option value="turn" ${o.when==='turn'?'selected':''}>Every turn</option></select></label></div><button class="b p" data-ov="${h(n)}">Save</button><button class="b" data-lock="${h(n)}">${lk?'Unlock this card':'Lock it, so swaps never cut it'}</button>${c.uri?`<a class="b" style="display:grid;place-items:center;text-decoration:none;color:inherit" target="_blank" rel="noopener" href="${h(c.uri)}">Open on Scryfall</a>`:''}${close}`);ovShow();
+}
+function ovShow(){const r=$('#ov-r').value;$('#ov-x').hidden=['asis','none','hold'].includes(r);$('#ov-x').style.display=$('#ov-x').hidden?'none':'';$('#ov-pl').style.display=r==='tokens'?'':'none';$('#ov-wl').style.display=['ramp','boost'].includes(r)?'none':''}
+const stale=()=>{for(const d of store.decks)for(const v of d.versions)if(v.res)v.stale=1;save()};
+function file(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function testVer(d,v,tick){const r=await run('test',d,v,{stress:true},tick);v.res=r;delete v.stale;rp=null;save()}
+const A={
+  new:()=>sImport(null),update:()=>sImport(deck()),add:()=>doImport(true),save:()=>doImport(false),decks:sDecks,close:()=>dlg.close(),cmd:()=>sCmd(),
+  setcmd(){const d=deck(),v=ver(d),p=$$('input:checked',dlg).map(x=>x.value);if(!p.length||p.length>2){alert(p.length?'Pick one or two.':'Pick your commander.');return}let l=merge([...v.list,...d.cmd.map(n=>[1,n])]);const full=l.reduce((a,x)=>a+x[0],0);for(const c of p)l=l.map(x=>key(x[1])===key(c)?[x[0]-1,x[1]]:x).filter(x=>x[0]);v.list=l;d.cmd=p;delete v.res;rp=null;save();dlg.close();render()},
+  allok(){for(const n of guesses(deck(),ver()))store.over[key(n)]={role:'asis'};save();render()},
+  run:()=>busyRun(`Playing ${wn(store.set.n)} games`,(t)=>testVer(deck(),ver(),t)),
+  runvs:()=>busyRun('Testing both versions',async(t)=>{const d=deck(),n=d.versions.length;for(const[i,x]of[cmpSel.a??n-2,cmpSel.b??n-1].entries())if(!d.versions[x].res)await testVer(d,d.versions[x],(p)=>t((i+p)/2))}),
+  async swap(){const o=$('#sw-o').value,i=$('#sw-i').value.trim();cmpSel.o=o;cmpSel.i=i;if(!i){alert('Type the card you want to put in.');return}
+    await busyRun('Testing the swap',async(t)=>{const miss=await fetchCards([i]);if(miss.length)throw new Error(`I couldn't find a card called "${i}".`);const c=card(i);cmpSel.i=c.name;const d=deck(),v=ver(d),ci=new Set(d.cmd.flatMap(n=>card(n).color_identity));if((c.color_identity||[]).some(k=>!ci.has(k)))throw new Error(`${c.name} is outside your commander's colors.`);if(!/Basic/.test(c.type_line)&&v.list.some(x=>key(x[1])===key(c.name)))throw new Error(`${c.name} is already in your deck.`);
+      const list=merge([...v.list.map(x=>x[1]===o?[x[0]-1,x[1]]:x).filter(x=>x[0]),[1,c.name]]);const a=await run('test',d,v,{seed:77,set:{...store.set,force:key(o)}},(p)=>t(p/2)),b=await run('test',d,{list},{seed:77,set:{...store.set,force:key(c.name)}},(p)=>t(.5+p/2));swapRes={a,b,o,i:c.name,list,hold:comp(o).hold||comp(c.name).hold}})},
+  keep(){const d=deck(),v=ver(d);d.versions.push({v:v.v+1,t:Date.now(),list:swapRes.list,in:[swapRes.i],out:[swapRes.o],note:'From the swap tester'});swapRes=null;cmpSel={};save();tab='deck';render();scrollTo(0,0)},
+  gotest(){tab='test';render();scrollTo(0,0)},
+  wrong(){const t=rp.g.turns[turn],all=[...deck().cmd,...ver().list.map(x=>x[1])];const txt=t.log.join(' ')+' '+t.board.map(b=>b.full).join(' ')+' '+t.other.join(' ');const l=all.filter(n=>!/Basic/.test(card(n)?.type_line||'')&&txt.includes(n.split(' // ')[0]));sheet(`<h1>Which card?</h1><div>${l.map(n=>rowCard(1,n)).join('')}</div>${close}`)},
+  backup(){file('deck-tester-backup.json',JSON.stringify({...store,app:'cdt1'}),'application/json')},
+  restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(j.app!=='cdt1'||!Array.isArray(j.decks))throw 0;if(store.decks.length&&!confirm(`Replace the ${store.decks.length} deck${store.decks.length>1?'s':''} saved here with the ${j.decks.length} in this backup?`))return;store=j;save();dlg.open&&dlg.close();await fetchCards(store.decks.flatMap(d=>[...d.cmd,...d.versions.flatMap(v=>v.list.map(x=>x[1]))]));render()}catch{alert('That file isn\'t a Deck Tester backup, or Scryfall couldn\'t be reached.')}};i.click()},
+  forge(){const d=deck(),f=(n)=>{const c=card(n);return c&&c.layout!=='split'?c.name.split(' // ')[0]:n};file(d.name.replace(/[^\w -]/g,'')+'.dck',`[metadata]\nName=${d.name}\n[Commander]\n${d.cmd.map(n=>'1 '+f(n)).join('\n')}\n[Main]\n${ver(d).list.map(x=>x[0]+' '+f(x[1])).join('\n')}\n`)}
+};
+document.addEventListener('click',async(e)=>{
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.tab){tab=s.tab;render();scrollTo(0,0)}else if(s.a)A[s.a]();else if(s.ok){store.over[key(s.ok)]={role:'asis'};save();render()}else if(s.ov){const r=$('#ov-r').value;if(r==='asis')store.over[key(s.ov)]={role:'asis'};else store.over[key(s.ov)]={role:r,n:+$('#ov-n').value||1,p:+$('#ov-p').value||1,when:$('#ov-w').value};stale();dlg.close();render()}
+  else if(s.card){if(card(s.card))sCard(s.card)}else if(s.lock){const d=deck(),k=key(s.lock);d.locks=d.locks||[];d.locks=d.locks.includes(k)?d.locks.filter(x=>x!==k):[...d.locks,k];save();dlg.close();render()}
+  else if(s.foc){focus=s.foc;render()}else if(s.cm){cmpMode=s.cm;render()}else if(s.pick){store.cur=+s.pick;cmpSel={};swapRes=null;rp=null;focus=null;save();dlg.close();render()}
+  else if(s.del){const d=store.decks[+s.del];if(confirm(`Delete ${d.name} and all its versions? This can't be undone.`)){store.decks.splice(+s.del,1);store.cur=Math.max(0,Math.min(store.cur-(+s.del<store.cur?1:0),store.decks.length-1));rp=null;swapRes=null;save();render();sDecks()}}
+  else if(s.rp){const d=deck(),v=ver(d),seed=s.rp==='random'?Math.random()*1e9|0:v.res.seeds[s.rp];try{rp={k:s.rp,id:d.id+':'+v.v,g:await run('replay',d,v,{seed})};turn=0;render()}catch(x){alert('That didn\'t work: '+x.message)}}
+  else if(s.tn){turn+=+s.tn;render();}
+});
+document.addEventListener('change',async(e)=>{const t=e.target,s=t.dataset;if(s.set){store.set[s.set]=s.set==='style'?t.value:+t.value;stale();render()}else if(s.vs){cmpSel[s.vs]=+t.value;render()}else if(s.pre!=null){cmpSel.p=+t.value;render()}else if(t.id==='ov-r')ovShow();else if(t.id==='im-f'&&t.files[0]){$('#im-t').value=await t.files[0].text()}});
+render();
+</script>
+</body>
+</html>

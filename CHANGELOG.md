@@ -1,5 +1,14 @@
 # Deck Tester change log
 
+## 2.4 (Jan 1, 2027, 1:26 PM Central)
+
+- Replay is now a real table: your cards laid out, with tapped cards turned sideways
+- Press Play to watch the whole game, or Next step to go one phase at a time with the board as it was
+- Pod games show all four players, their life and their commanders. Tap one to watch from that seat
+- Swipe left or right in Replay to change turns
+- Light, dark and ten guild color themes, under Appearance at the bottom of every screen
+- Mana curve and a color check on the Deck page
+
 ## 2.3 (Jan 1, 2027, 1:14 PM Central)
 
 - Your commander's art and colors on the Deck page, and a wall of art in My decks

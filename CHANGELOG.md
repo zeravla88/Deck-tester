@@ -1,5 +1,13 @@
 # Deck Tester change log
 
+## 2.1 (Jan 1, 2027, 11:33 AM Central)
+
+- Play a pod: on the Test page, play full four-player games against any precons, your own decks, or a surprise
+- Every deck at the table plays its own cards, chooses who to attack, blocks, and uses removal, board wipes, counterspells and protection
+- See how often you win, who knocks you out and how
+- Watch pod games in Replay, from any seat
+- Compare two versions of your deck at the same table
+
 ## 2.0 (Jan 1, 2027, 11:10 AM Central)
 
 - Theme limits in Ideas, saved with each deck: pick sets (with one tap for every Middle-earth set), card types, creature type, legendary only, highest mana value, and cards to never suggest

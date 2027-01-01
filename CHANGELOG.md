@@ -1,5 +1,15 @@
 # Deck Tester change log
 
+## 1.9 (Jan 1, 2027, 10:34 AM Central)
+
+- Attack boosts for your other attackers work, such as Kangee, Firebird, Cultivator of Blades and Steel-Plume Marshal
+- "Attacks with at least two others" abilities work, such as Tajic, Blade of the Legion
+- "Deals damage to a player" counts as well as combat damage, which fixes Niv-Mizzet, Dracogenius and Goblin Lackey
+- Kinnan and Forsaken Monument give their extra mana
+- -1/-1 counter cards such as Hapatra trigger
+- Playing cards from exile triggers Prosper and similar cards
+- All 184 precons were retested
+
 ## 1.8 (Jan 1, 2027, 9:48 AM Central)
 
 - Reviewed every flagged card. The number with text it can't use went from 1,300 to about 650, and the typical precon now has fewer than one

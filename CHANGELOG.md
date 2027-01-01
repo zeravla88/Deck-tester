@@ -1,5 +1,16 @@
 # Deck Tester change log
 
+## 1.6 (Jan 1, 2027, 9:04 AM Central)
+
+- Creatures can die. Attackers can trade with blockers, blockers run out, and valuable creatures stay home when attacking would just lose them
+- "When this dies" and "whenever a creature dies" abilities work, along with undying, persist and afterlife
+- Sacrifice decks work: cards like Viscera Seer and Ashnod's Altar sacrifice spare creatures when it's worth it, and cards that cost a creature now really cost one
+- Skullclamp, Grave Pact, Teysa Karlov and similar cards work
+- Creatures that return from the graveyard, such as Bloodghast and Reassembling Skeleton, do so
+- Board wipe and commander removal tests now trigger death abilities
+- Decks full of small creatures now lose some in combat, while decks with big creatures or death abilities gain
+- All 184 precons were retested
+
 ## 1.5 (Jan 1, 2027, 8:52 AM Central)
 
 - Add partner button, showing only cards in your deck that can legally pair: Partner, Partner with, Character select, Friends forever, Backgrounds and Doctor's companions

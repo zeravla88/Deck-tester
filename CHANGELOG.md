@@ -1,5 +1,13 @@
 # Deck Tester change log
 
+## 2.6 (Jan 1, 2027, 2:30 PM Central)
+
+- Edit deck: search for any card to add it, tap cards to take them out, test your changes and save them as a new version
+- Your changes are kept as a draft until you save, even if you close the page
+- Help me cut finds the cards that do the least for your deck
+- Add or take out cards straight from Ideas, combos or any card's own page
+- Ideas now searches for what your commander cares about, tests up to three times as many cards, and mixes in hidden gems
+
 ## 2.5 (Jan 1, 2027, 2:07 PM Central)
 
 - Tap any combo on the Deck page to see its cards, what to set up first, the mana and every step, without leaving the page

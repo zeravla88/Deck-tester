@@ -1,5 +1,29 @@
 # Deck Tester change log
 
+## 1.3 (Jan 1, 2027, 7:44 AM Central)
+
+- Opponents now keep a typical number of blockers, so flying, menace, trample and "can't be blocked" finally matter, including cards like Herald of Hoofbeats and Wonder
+- Ideas finds adds and cuts together and compares every card with an empty slot, drawn at a natural time and played through turn 10
+- Cuts are marked Strong cut or Maybe, with the reason and why you might keep the card. Cards it can't judge are listed separately, and team boosts aren't suggested
+- Replay marks attackers as tapped. Creatures with vigilance, or that get untapped, stay ready to block
+- Tapped creatures can't attack again in an extra combat unless something untaps them, and creatures left untapped help more against fast aggro
+- First strike and double strike deal damage in their own step
+- Temporary token copies leave when they should
+- The legend rule applies to token copies
+- Optional costs such as Mentor of the Meek's are paid, or the ability doesn't happen
+- Creatures with 0 toughness die
+- Planeswalkers track loyalty and choose between their abilities
+- Extra turns are played in full and labeled in Replay
+- Drawing from an empty deck loses the game
+- Commander damage is tracked, with how often yours reaches 21
+- Convoke, delve and improvise lower costs
+- Dash, blitz, evoke, escape, unearth, cycling and adventures work
+- Exalted, prowess, evolve, riot, explore, connive, populate, amass, investigate and discover work
+- Cascade and Class levels work
+- Cards that make your lands give extra mana work
+- Equipment abilities now trigger when the creature attacks or connects
+- All 184 precons were retested
+
 ## 1.2 (Jan 1, 2027, 7:18 AM Central)
 
 - Replay groups each turn by phase, in the order things really happen

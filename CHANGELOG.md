@@ -1,5 +1,10 @@
 # Deck Tester change log
 
+## 2.1.1 (Jan 1, 2027, 12:21 PM Central)
+
+- Fixed deck lists that start with a Commander heading and have no other headings, which said no cards were found
+- Reads more ways of writing set codes, card numbers and foils
+
 ## 2.1 (Jan 1, 2027, 11:33 AM Central)
 
 - Play a pod: on the Test page, play full four-player games against any precons, your own decks, or a surprise

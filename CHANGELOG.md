@@ -1,5 +1,12 @@
 # Deck Tester change log
 
+## 1.4.1 (Jan 1, 2027, 8:26 AM Central)
+
+- Combo finder is on: combos in your deck, how often you find every piece, and cards that would finish one
+- Two-card combos now count toward your bracket
+- Ideas never suggests cutting a combo piece, and Replay tells you when you have every piece
+- Combo data comes from Commander Spellbook
+
 ## 1.4 (Jan 1, 2027, 8:19 AM Central)
 
 - Ideas can stay within a price per card, a number of cards, a total budget or any mix of them. It tests the whole group together, and you can save it as a new version or copy a buy list

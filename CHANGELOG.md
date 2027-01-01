@@ -1,5 +1,20 @@
 # Deck Tester change log
 
+## 2.7 (Jan 1, 2027, 4:47 PM Central)
+
+- Cards follow their conditions, so a card like Rat King, Verminister only makes a Rat when something left the battlefield, and Temple of the False God waits for five lands
+- Mana with a limit, like Unclaimed Territory's or Mishra's Workshop's, only pays for what the card allows
+- Abilities can be used more than once a turn when you have the mana, and the best ones are used before spells
+- Cards like Sign in Blood and Howling Mine now draw you cards, and Wheel of Fortune makes you discard your hand first
+- If I can't check a condition, the card says so
+- Ideas is easier to read: Big help, Some help or Small help, with the numbers on each card's own page
+- Notes about untested text now say whether that part helps you or hurts you
+- Precon lists rebuilt from Wizards' published decklists, with five decks corrected
+- Copy deck list on the Deck page and in My decks. The Forge file button is gone
+- The Add all Middle-earth sets button is gone. You can still search for any set
+- Artist credits under pod games, plus the fan content notice
+- Your saved results are marked out of date, so run them again
+
 ## 2.6 (Jan 1, 2027, 2:30 PM Central)
 
 - Edit deck: search for any card to add it, tap cards to take them out, test your changes and save them as a new version

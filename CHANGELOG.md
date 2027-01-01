@@ -1,5 +1,18 @@
 # Deck Tester change log
 
+## 1.8 (Jan 1, 2027, 9:48 AM Central)
+
+- Reviewed every flagged card. The number with text it can't use went from 1,300 to about 650, and the typical precon now has fewer than one
+- "As long as" boosts work, such as having enough artifacts, lands, life or cards in hand
+- Cost changes work for every wording: first or second spell each turn, spells cast from outside your hand, and effects that make spells cost more
+- Ritual spells are cast when the mana lets you play something bigger
+- Energy, cycling, dice rolls and coin flips work
+- Background enchantments give your commander their ability
+- Role and Equipment tokens, manifest, incubate, and cards put into play from the top of your library work
+- Cards that make other abilities trigger an extra time work for specific creature types, and with Maskwood Nexus style effects
+- Mana doublers that affect every player now help you too
+- All 184 precons were retested
+
 ## 1.7 (Jan 1, 2027, 9:24 AM Central)
 
 - Toughness decks work: creatures deal damage equal to their toughness with Felothar, Arcades, Doran, Baldin, High Alert, Assault Formation and every similar card

@@ -1,5 +1,13 @@
 # Deck Tester change log
 
+## 2.3 (Jan 1, 2027, 1:14 PM Central)
+
+- Your commander's art and colors on the Deck page, and a wall of art in My decks
+- Card pictures in your deck list, Ideas and Swap, with a switch in My decks to turn them off
+- The Test page opens with a summary: an overall grade, key numbers and a shape that compares you with the typical precon
+- It names your biggest problem and takes you to cards that fix it
+- The detailed results are still there, folded up underneath
+
 ## 2.2 (Jan 1, 2027, 12:24 PM Central)
 
 - Help page with a search box, linked from every screen

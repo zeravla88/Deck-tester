@@ -1,5 +1,15 @@
 # Deck Tester change log
 
+## 2.8 (Jan 1, 2027, 4:56 PM Central)
+
+- Group your cards by what they do: fast mana, tutors, removal, protection, recursion and more, on the Deck page and in Edit deck
+- Change a card's groups from its own page
+- Build toward Bracket 5: a checklist on the Deck page with targets for fast mana, tutors, cheap answers, card draw, mana value and combos
+- Find cards buttons on the checklist take you to Ideas, already set to that need
+- Ideas has a Bracket 5 mode that starts with your biggest gaps, shows what it costs to close them, and lists slow cards to cut first
+- See how often you've drawn a full combo by turns 3, 4 and 5, counting tutors
+- Mass land denial can be searched for in Bracket 5, with a warning when adding it changes your bracket
+
 ## 2.7 (Jan 1, 2027, 4:47 PM Central)
 
 - Cards follow their conditions, so a card like Rat King, Verminister only makes a Rat when something left the battlefield, and Temple of the False God waits for five lands

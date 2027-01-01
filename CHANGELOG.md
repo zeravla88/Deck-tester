@@ -1,5 +1,15 @@
 # Deck Tester change log
 
+## 3.0 (Jan 1, 2027, 5:06 PM Central)
+
+- The simulator can play your combos. Turn it on under Play style on the Test page, or in Pod settings
+- See how often your deck wins by combo, which one did it and on what turn, and watch one in Replay
+- Go for the combo makes tutors look for missing pieces and keeps the pieces safe
+- In pods, opponents can counter a combo or remove a piece, and they can combo too
+- Any combo the simulator can't play is listed with the reason
+- Share my results: a picture or text with your grade, bracket, speed, pod wins and combo wins
+- Help has new answers about combos, groups, Bracket 5, Ideas, the grade, the mana curve, Replay and sharing
+
 ## 2.8 (Jan 1, 2027, 4:56 PM Central)
 
 - Group your cards by what they do: fast mana, tutors, removal, protection, recursion and more, on the Deck page and in Edit deck

@@ -1,5 +1,19 @@
 # Deck Tester change log
 
+## 1.7 (Jan 1, 2027, 9:24 AM Central)
+
+- Toughness decks work: creatures deal damage equal to their toughness with Felothar, Arcades, Doran, Baldin, High Alert, Assault Formation and every similar card
+- Defenders can attack when a card allows it, and boosts that only raise toughness count
+- Scanned every card for abilities that were skipped without a warning, and added the most common ones
+- Finishers like Craterhoof Behemoth and Overwhelming Stampede give their boost
+- Eternal Witness, Kiki-Jiki, blink effects, free spells and putting cards into play from your hand work
+- Spare mana goes into abilities like "{2}: gets +1/+0" and Mirror Entity
+- Mind Stone, Commander's Sphere and similar cards get sacrificed for cards late in the game
+- Experience counters, playing lands from your graveyard, and "power 2 or less" conditions work
+- Basalt Monolith, Mana Vault and others like them only give their mana once, since they don't untap
+- A commander whose main ability can't be read is now always flagged
+- All 184 precons were retested
+
 ## 1.6 (Jan 1, 2027, 9:04 AM Central)
 
 - Creatures can die. Attackers can trade with blockers, blockers run out, and valuable creatures stay home when attacking would just lose them

@@ -1,0 +1,7 @@
+{
+  "name": "deck-shakedown",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "." },
+  // Puts the site on your own address the first time it deploys
+  "routes": [{ "pattern": "deckshakedown.com", "custom_domain": true }]
+}

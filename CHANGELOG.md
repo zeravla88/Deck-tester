@@ -1,5 +1,13 @@
 # Deck Tester change log
 
+## 3.7.2 (Jan 2, 2027, 8:47 AM Central)
+
+- Cleaner results: eight tiles with the label on top, including how many Game Changers and two-card combos are in the deck
+- Your bracket and deck focus now show under your score, and on the share picture
+- You can hide the focus when you share, or fix it from the same screen
+- Partner decks now show the turn both commanders have been cast. Before, the number was for whichever came first. Run partner decks again to see it
+- A short line explains what the Quick test and Play a pod each do. Tap the i for more
+
 ## 3.7.1 (Jan 2, 2027, 7:46 AM Central)
 
 - New numbers on results and share pictures: two-card combos in your deck, games won by combo, fastest win and opening hands kept. The combo row always shows, even at 0

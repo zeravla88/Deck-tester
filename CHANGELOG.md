@@ -1,5 +1,12 @@
 # Deck Tester change log
 
+## 3.7.3 (Jan 2, 2027, 9:14 AM Central)
+
+- Run again now deals new shuffles, so you can see how much the numbers move. Before, it replayed the same games
+- If you change a card or setting first, it keeps the same shuffles, so the difference comes from your change and not from luck
+- Comparing two versions always uses the same shuffles for both
+- The button has the same name on the Quick test and pods, with a short explanation under it
+
 ## 3.7.2 (Jan 2, 2027, 8:47 AM Central)
 
 - Cleaner results: eight tiles with the label on top, including how many Game Changers and two-card combos are in the deck

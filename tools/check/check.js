@@ -2,7 +2,7 @@
 // Without cards.json it looks the cards up on Scryfall. Exits with an error if anything fails.
 const fs=require('fs'),vm=require('vm');const html=fs.readFileSync(process.argv[2]||'index.html','utf8');
 let bad=0,n=0;const ok=(name,pass,info='')=>{n++;if(!pass){bad++;console.log('FAIL  '+name+(info!==''?'  ('+info+')':''))}},near=(name,got,want,tol)=>ok(name,Math.abs(got-want)<=tol,`got ${(+got).toFixed(4)}, want ${(+want).toFixed(4)}`);
-const scripts=[...html.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);ok('page has its two scripts',scripts.length===2);
+const scripts=[...html.matchAll(/<script(?![^>]*(?:src|ld\+json))[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);ok('page has its two scripts',scripts.length===2);
 for(const s of scripts)try{new vm.Script(s)}catch(e){ok('scripts parse',false,e.message)}
 const E=new Function(scripts[0]+'\nreturn E')();
 const GOLD=require('./gold.js');
@@ -25,5 +25,6 @@ const mk=(o)=>{const c=E.compile({mana_cost:'',oracle_text:'',color_identity:['G
   {let m=null;const a=html.indexOf('{"names":[');if(a>=0){let d=0,q=false,z=a;for(;z<html.length;z++){const ch=html[z];if(q){if(ch==='\\')z++;else if(ch==='"')q=false}else if(ch==='"')q=true;else if(ch==='{')d++;else if(ch==='}'&&--d===0)break}m=[0,html.slice(a,z+1)]}ok('precon data found',!!m);if(m){const P=JSON.parse(m[1]);ok('184 precons',P.pre.length===184,P.pre.length);let w=0;for(const p of P.pre){const t=p.l.split(',').reduce((a,x)=>a+(+x.split('x')[1]||1),0)+p.k.length;if(t!==100)w++}near('every precon has 100 cards',w,0,0);ok('every precon has results',P.pre.every(p=>p.m.length===13&&p.m.every(Number.isFinite)))}}
   // 5. things the page must always carry
   for(const t of['permitted under the Fan Content Policy','Scryfall','Commander Spellbook','All rights reserved'])ok('page says "'+t+'"',html.includes(t));
+  ok('search title, description, address and picture',/<title>Deck Shakedown: [^<]{20,60}<\/title>/.test(html)&&/name="description" content="[^"]{80,165}"/.test(html)&&html.includes('rel="canonical" href="https://deckshakedown.com/"')&&html.includes('https://deckshakedown.com/share.png'));
   ok('no keys or tokens in the page',!/(sk-|ghp_|AKIA|AIza)[A-Za-z0-9_-]{16,}/.test(html.replace('AIzaSyAJH30XD6Lp4DnfnITAAYD2WZJKnjbyPqQ',''))); // that one is the public Firebase web key; the database rules do the protecting
   console.log(bad?`${bad} of ${n} checks failed`:`All ${n} checks passed`);process.exit(bad?1:0)})().catch(e=>{console.log('Could not finish: '+e.message);process.exit(2)});

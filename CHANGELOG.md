@@ -1,5 +1,11 @@
 # Deck Shakedown change log
 
+## 4.3 (Jan 2, 2027, 11:53 AM Central)
+
+- Links to Deck Shakedown now show a title, description and picture when you share them
+- Easier to find on Google and other search engines
+- Deleting your account now shows what will be deleted and offers a backup first
+
 ## 4.2 (Jan 2, 2027, 11:20 AM Central)
 
 - Sign in and a Menu with Help, feedback, appearance and privacy are now at the top of every page, and you can sign in from the welcome page

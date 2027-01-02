@@ -1,5 +1,11 @@
 # Deck Tester change log
 
+## 3.7.1 (Jan 2, 2027, 7:46 AM Central)
+
+- New numbers on results and share pictures: two-card combos in your deck, games won by combo, fastest win and opening hands kept. The combo row always shows, even at 0
+- Removed power back after a board wipe and extra cards. Both are still on the Compare tab
+- The Quick test and its share picture now always show the same ten numbers
+
 ## 3.7 (Jan 2, 2027, 7:20 AM Central)
 
 - Tests, pods and Ideas now use several of your phone's cores at once, so they finish sooner. The results are the same

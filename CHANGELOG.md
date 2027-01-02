@@ -1,4 +1,12 @@
-# Deck Tester change log
+# Deck Shakedown change log
+
+## 4.0 (Jan 2, 2027, 10:19 AM Central)
+
+- New name and new home: Deck Shakedown, at deckshakedown.com. At the old address, tap Move my decks to bring yours along
+- Sign in with Google to save your decks to your account and open them on your other devices. Everything still works without it
+- A welcome page with what's here, what's coming and what to expect. You can turn it off
+- Numbers that are averages now say so, on the page and on share pictures
+- A privacy page, and a way to delete your account and everything in it
 
 ## 3.7.4 (Jan 2, 2027, 9:29 AM Central)
 

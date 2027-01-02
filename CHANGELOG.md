@@ -1,5 +1,10 @@
 # Deck Tester change log
 
+## 3.7.4 (Jan 2, 2027, 9:29 AM Central)
+
+- The Quick test and pods now show the same eight numbers, with the same names: commander cast, fastest win, first knockout, whole table out, games won, Game Changers, two-card combos and won by combo
+- Share pictures match, and still say which test the numbers came from
+
 ## 3.7.3 (Jan 2, 2027, 9:14 AM Central)
 
 - Run again now deals new shuffles, so you can see how much the numbers move. Before, it replayed the same games

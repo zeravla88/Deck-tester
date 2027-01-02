@@ -1,5 +1,21 @@
 # Deck Tester change log
 
+## 3.1 (Jan 1, 2027, 7:10 PM Central)
+
+- Three reviews of the whole page: the rules, how Commander is really played, and a first visit. This version fixes most of what they found
+- Fetch lands find dual and shock lands, lands like Sungrass Prairie make the right mana, and mana that grows with your board counts properly
+- Lightning Greaves and Swiftfoot Boots no longer add power, and tapped creatures don't attack
+- Cards that hit each opponent do so in pods, lifelink counts everywhere, and partner commanders each have their own tax
+- Removal follows its own limits on color, mana value and power
+- The simulator holds finishers until there are creatures to use them, and plays Equipment and card engines sooner
+- Hundreds of cards that say "that many" or "equal to" now use the real number
+- Parts a card has that I can't use are named on its page, including infect, toxic, storm and mentor
+- Every two-card combo that wins or goes infinite counts toward Bracket 4
+- Run a test is on the Deck page, long jobs have a Stop button, and your phone's back button closes windows
+- Results stay with the deck they came from, and typing isn't lost when the page updates
+- Importing tells you which lines it skipped, and bad files are refused instead of losing your decks
+- Precons were played again with these fixes, so grades may move. Run your decks again to see new ones
+
 ## 3.0 (Jan 1, 2027, 5:06 PM Central)
 
 - The simulator can play your combos. Turn it on under Play style on the Test page, or in Pod settings

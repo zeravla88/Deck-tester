@@ -1,5 +1,14 @@
 # Deck Tester change log
 
+## 3.4 (Jan 1, 2027, 10:38 PM Central)
+
+- Deck focus: the Deck page now says what your deck is built around, like Elf tribal, tokens or Voltron, and lists the cards behind it. Change it if it's wrong
+- Ideas looks for cards that fit your focus, and has a My deck focus choice
+- About 50 commanders that did little or nothing in games now use their abilities, including Bello, The Wise Mothman, Sefris, Yidris, Saskia, Derevi, Anje and Henzie
+- New rules in games: crewing Vehicles, station, suspend, foretell, madness, miracle, blitz, encore, rad counters, coin flips, dungeons, the Ring, and playing cards from opponents' decks
+- In Voltron and Equipment decks, gear and Auras go on your commander first
+- Your shared results now include your deck focus
+
 ## 3.3 (Jan 1, 2027, 9:59 PM Central)
 
 - Share your pod results as a picture or as text, with everyone's win rate

@@ -1,5 +1,15 @@
 # Deck Tester change log
 
+## 3.6 (Jan 2, 2027, 6:29 AM Central)
+
+- Every card read again: about 2,000 more cards now play with nothing left out
+- Kicker, scry, surveil and abilities with extra costs, like tapping plus a sacrifice, now work
+- Lands do more than make mana: Myriad Landscape, Rogue's Passage, hideaway lands and lands that turn into creatures
+- In pods, your cards can now take opponents' creatures, make them discard, use their graveyards and react to what they do. Propaganda and Ghostly Prison turn attackers away
+- Creatures with abilities that destroy or exile now use them in pods
+- Fixed: about 30 creatures, including Atla Palani and Arcades, never attacked because their text mentions defender
+- Fixed: a few cards made all your spells cheaper when only their own cost should drop
+
 ## 3.5 (Jan 1, 2027, 11:28 PM Central)
 
 - Accuracy pass: hundreds of cards now play closer to their text, including Animate Dead, Victimize, Beastmaster Ascension, Jeska's Will, Living weapon Equipment and clones like Phantasmal Image

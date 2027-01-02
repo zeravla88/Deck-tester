@@ -1,5 +1,12 @@
 # Deck Shakedown change log
 
+## 4.2 (Jan 2, 2027, 11:20 AM Central)
+
+- Sign in and a Menu with Help, feedback, appearance and privacy are now at the top of every page, and you can sign in from the welcome page
+- Every card page now lists all the keywords it plays, like deathtouch, lifelink, haste and reach. They were already played, just not shown, so your results haven't changed
+- Cards with ward or flash now say coming soon
+- New in Help: Known limits, with what's simplified and what isn't played yet
+
 ## 4.1 (Jan 2, 2027, 10:45 AM Central)
 
 - Send feedback from any screen, no account needed

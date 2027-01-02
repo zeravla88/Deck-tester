@@ -1,5 +1,14 @@
 # Deck Tester change log
 
+## 3.3 (Jan 1, 2027, 9:59 PM Central)
+
+- Share your pod results as a picture or as text, with everyone's win rate
+- Pods now show turn-by-turn charts, when you cast your commander, slow land starts and which cards get stuck in your hand
+- When players go out: see how often each player is knocked out and on what turn
+- In Replay, Who went out, and when lists each knockout in that game, and you can jump to it
+- Replay is split into Solo games and Pod games, with clearer names. Bad game is now Slow start, and Great game is Fast start
+- Watch games from an older version or another deck without leaving Replay
+
 ## 3.2 (Jan 1, 2027, 9:17 PM Central)
 
 - Start from a precon: tap Add a deck, then pick from 184 precons by name, commander or year

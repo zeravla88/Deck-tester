@@ -1,5 +1,18 @@
 # Deck Tester change log
 
+## 3.2 (Jan 1, 2027, 9:17 PM Central)
+
+- Start from a precon: tap Add a deck, then pick from 184 precons by name, commander or year
+- Precon tag: an unchanged precon says Precon, and one you've changed says Upgraded precon with how many cards are different
+- Poison counts now. Infect, toxic and proliferate all work, and 10 poison counters knock a player out
+- Cards that say you win the game can win, like Approach of the Second Sun, Felidar Sovereign and Darksteel Reactor
+- Dice are really rolled, including d20 tables, rolling extra dice, and cards that care about your rolls
+- Vibranium tokens work, so T'Challa does too. Shard, Walker, Tarmogoyf and Everywhere tokens were added
+- Vibranium and Powerstone mana only pays for artifact spells
+- Equipment and Auras that give hexproof, shroud or indestructible now protect the creature
+- Decks use protection spells in combat too, save their board from wipes more often, and keep a little mana ready for them
+- Precons were played again with these rules, so grades may move. Run your decks again to see new ones
+
 ## 3.1 (Jan 1, 2027, 7:10 PM Central)
 
 - Three reviews of the whole page: the rules, how Commander is really played, and a first visit. This version fixes most of what they found

@@ -1,6 +1,14 @@
 # Deck Tester change log
 
-## 3.6 (Jan 2, 2027, 6:29 AM Central)
+## 3.7 (Jan 2, 2027, 7:20 AM Central)
+
+- Tests, pods and Ideas now use several of your phone's cores at once, so they finish sooner. The results are the same
+- Eight numbers on the Quick test: when the first player goes out, when the whole table is out, how many games beat the table and how many were won by combo are new
+- Pods show eight too, including your average first knockout and how many pods you won
+- The share picture shows the same numbers, with your commander's art and the artist's credit. Turn the art off if you like
+- Clearer wording on the share picture when your deck plays combos
+
+## 3.6 (Jan 2, 2027, 6:45 AM Central)
 
 - Every card read again: about 2,000 more cards now play with nothing left out
 - Kicker, scry, surveil and abilities with extra costs, like tapping plus a sacrifice, now work

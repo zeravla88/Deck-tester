@@ -1,5 +1,14 @@
 # Deck Tester change log
 
+## 3.5 (Jan 1, 2027, 11:28 PM Central)
+
+- Accuracy pass: hundreds of cards now play closer to their text, including Animate Dead, Victimize, Beastmaster Ascension, Jeska's Will, Living weapon Equipment and clones like Phantasmal Image
+- Amounts like "equal to that spell's mana value" or "creatures that died this turn" are counted for real in many more cards
+- Cards that let you choose two or more modes now use them, not only the first
+- Words in place of letter grades: Excellent, Strong, Typical, Below average and Needs work
+- Cards in common: the Precons tab lists the cards you and that precon both run
+- Tap any card to see lines the simulator doesn't play yet
+
 ## 3.4 (Jan 1, 2027, 10:38 PM Central)
 
 - Deck focus: the Deck page now says what your deck is built around, like Elf tribal, tokens or Voltron, and lists the cards behind it. Change it if it's wrong

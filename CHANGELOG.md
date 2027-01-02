@@ -1,5 +1,12 @@
 # Deck Shakedown change log
 
+## 4.1 (Jan 2, 2027, 10:45 AM Central)
+
+- Send feedback from any screen, no account needed
+- Played wrong? on each card, Something look off? under results and Report this turn in Replay send the details needed to find the problem. You can see them before you send
+- Pods now name the surprise opponents from your last pod and how often each won. Play new opponents deals a fresh set
+- Sign in, Privacy and Help now show on the very first screen too
+
 ## 4.0 (Jan 2, 2027, 10:19 AM Central)
 
 - New name and new home: Deck Shakedown, at deckshakedown.com. At the old address, tap Move my decks to bring yours along
